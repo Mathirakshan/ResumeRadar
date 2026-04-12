@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ResumeRadar — AI Resume Analyzer & Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ LOADING OVERLAY ══ -->
+<div class="overlay" id="overlay">
+  <div class="spin"></div>
+  <div class="ov-title" id="ovTitle">Analyzing your resume…</div>
+  <div class="ov-steps" id="ovSteps"></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo" onclick="goTo('home')">
+    <span class="nav-logo-dot"></span> ResumeRadar
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link" id="nl-home"   onclick="goTo('home')">Home</button>
+    <button class="nav-link nav-builder" id="nl-builder" onclick="goTo('builder')">✨ Build Resume</button>
+    <button class="nav-link" id="nl-analyze"  onclick="goTo('analyze')">Analyze</button>
+    <button class="nav-link" id="nl-dashboard" onclick="goTo('dashboard')">Dashboard</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     VIEW: HOME
+════════════════════════════════════ -->
+<div class="view active" id="view-home">
+
+  <section class="hero">
+    <div class="hero-badge"><span></span> AI-Powered Resume Analysis</div>
+    <h1>Know <em>exactly</em> what your resume is missing</h1>
+    <p class="hero-sub">Upload your resume, paste a job description — get your skill gap score, missing skills, and AI-powered recommendations in seconds.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="goTo('analyze')">Analyze My Resume →</button>
+      <button class="btn-accent" onclick="goTo('builder')">✨ Build with AI</button>
+      <button class="btn-ghost" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})">See how it works</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">98%</div><div class="hero-stat-label">ATS Accuracy</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-stat-num">10+</div><div class="hero-stat-label">AI Features</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-stat-num">&lt;10s</div><div class="hero-stat-label">Analysis Time</div></div>
+    </div>
+  </section>
+
+  <div class="preview-section">
+    <div class="preview-card reveal">
+      <div class="preview-bar">
+        <div class="preview-dot" style="background:#ff5f57"></div>
+        <div class="preview-dot" style="background:#febc2e"></div>
+        <div class="preview-dot" style="background:#28c840"></div>
+        <div class="preview-url">resumeradar.ai/results</div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-score-big">
+          <div class="preview-score-num">72</div>
+          <div class="preview-score-label">Resume Score</div>
+          <div style="font-size:.78rem;color:var(--accent);margin-top:4px">↑ 12 pts possible</div>
+        </div>
+        <div class="preview-right">
+          <div>
+            <div class="preview-skill-label">Skill Match</div>
+            <div class="preview-bar-wrap"><div class="preview-bar-fill" style="width:68%"></div></div>
+            <div style="font-size:.76rem;color:var(--ink-faint)">68% — 7 of 10 skills</div>
+          </div>
+          <div>
+            <div class="preview-skill-label">Matched Skills</div>
+            <div class="ptags"><span class="ptag green">Python</span><span class="ptag green">SQL</span><span class="ptag green">Pandas</span><span class="ptag green">NumPy</span></div>
+          </div>
+          <div>
+            <div class="preview-skill-label">Missing Skills</div>
+            <div class="ptags"><span class="ptag amber">TensorFlow</span><span class="ptag amber">NLP</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="builder-strip reveal">
+    <div>
+      <h2>Don't have a resume yet?</h2>
+      <p>Use our AI Builder — fill a form, chat, or paste your LinkedIn profile. Get a polished resume in minutes.</p>
+    </div>
+    <button class="btn-white" onclick="goTo('builder')">✨ Build My Resume Free →</button>
+  </div>
+
+  <section class="section reveal" id="how-section">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Five steps to get hired</h2>
+    <p class="section-sub">No sign-up needed. Upload, paste, and get your full analysis instantly.</p>
+    <div class="steps">
+      <div class="step-card"><div class="step-num">01</div><div class="step-icon">📄</div><h3>Upload Resume</h3><p>Upload PDF or DOCX. Our parser extracts all text and skills automatically.</p></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-icon">📋</div><h3>Paste Job Description</h3><p>Copy the job posting. The more detail, the more accurate your analysis.</p></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-icon">🎯</div><h3>Get Your Report</h3><p>Skill gap score, missing skills, ATS tips, course suggestions, AI feedback.</p></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-icon">🚀</div><h3>Improve & Reapply</h3><p>Follow AI recommendations, update your resume, track improvement.</p></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-icon">✨</div><h3>Build with AI</h3><p>No resume? Use our AI builder to create an ATS-optimized resume in minutes.</p></div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="features" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything you need to get hired</h2>
+    <p class="section-sub">10+ AI-powered features beyond a basic keyword check.</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon" style="background:#eff6ff">📊</div><h3>Resume Score</h3><p>0–100 score based on how well your resume matches the job.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#ecfdf5">🔍</div><h3>Skill Gap Detection</h3><p>See exactly which skills the employer wants that your resume is missing.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fffbeb">🤖</div><h3>AI Resume Rewriter</h3><p>Weak bullets get rewritten into impactful, quantified achievements.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fdf4ff">🎯</div><h3>ATS Score Checker</h3><p>Simulate how an Applicant Tracking System scores your resume.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fff1f2">💼</div><h3>Career Path Prediction</h3><p>Discover which roles you're best suited for based on your skills.</p></div>
+      <div class="feat-card" style="border:1px solid var(--accent-pale);background:var(--accent-light)"><div class="feat-icon" style="background:var(--accent)">✨</div><h3 style="color:var(--accent)">AI Resume Builder</h3><p>Build a complete resume from scratch via chat, wizard, or LinkedIn.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band reveal">
+    <h2>Ready to close your skill gap?</h2>
+    <p>Analyze or build your resume for free — no sign-up needed.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="goTo('analyze')">⚡ Analyze My Resume</button>
+      <button class="btn-ghost" style="border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8)" onmouseover="this.style.borderColor='rgba(255,255,255,.6)'" onmouseout="this.style.borderColor='rgba(255,255,255,.3)'" onclick="goTo('builder')">✨ Build Resume with AI</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 ResumeRadar — AI Resume Analyzer &amp; Builder</p>
+    <div class="footer-links">
+      <button onclick="goTo('home')">Home</button>
+      <button onclick="goTo('builder')">Build Resume</button>
+      <button onclick="goTo('analyze')">Analyze</button>
+      <button onclick="goTo('dashboard')">Dashboard</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     VIEW: ANALYZE
+════════════════════════════════════ -->
+<div class="view" id="view-analyze">
+  <div class="page">
+    <div class="page-header">
+      <h1>Analyze Your Resume</h1>
+      <p>Upload your resume and paste the job description to get your personalized skill gap report.</p>
+    </div>
+    <div class="progress-steps">
+      <div class="step-item"><div class="step-circle active" id="sc1">1</div><div class="step-label active" id="sl1">Upload Resume</div></div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-item"><div class="step-circle" id="sc2">2</div><div class="step-label" id="sl2">Job Description</div></div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-item"><div class="step-circle" id="sc3">3</div><div class="step-label" id="sl3">Analyze</div></div>
+      <div class="step-line" id="line3"></div>
+      <div class="step-item"><div class="step-circle" id="sc4">4</div><div class="step-label" id="sl4">Results</div></div>
+      <div class="step-line" id="line4"></div>
+      <div class="step-item"><div class="step-circle" id="sc5">5</div><div class="step-label" id="sl5">✨ Build</div></div>
+    </div>
+    <div class="main-grid">
+      <div class="no-resume-banner">
+        <p>📄 <strong>No resume yet?</strong> Use our AI builder to create one in minutes — then come back to analyze it.</p>
+        <button class="btn-builder" onclick="goTo('builder')">✨ Build Resume First →</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📄</span> Resume Upload</div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="resumeFile" accept=".pdf,.docx,.doc"/>
+          <div class="upload-icon">☁️</div>
+          <h3>Drop your resume here</h3>
+          <p>or click to browse files</p>
+          <div class="upload-formats"><span class="format-badge">PDF</span><span class="format-badge">DOCX</span><span class="format-badge">DOC</span></div>
+        </div>
+        <div class="file-selected" id="fileSelected">
+          <div class="file-icon">📑</div>
+          <div class="file-name" id="fileName">resume.pdf</div>
+          <button class="file-remove" onclick="removeFile()">✕</button>
+        </div>
+        <div class="tips-card">
+          <h4>💡 Tips for best results</h4>
+          <div class="tip-item"><div class="tip-num">1</div><div class="tip-text">Use a text-based PDF, not a scanned image</div></div>
+          <div class="tip-item"><div class="tip-num">2</div><div class="tip-text">Make sure your skills section is clearly labeled</div></div>
+          <div class="tip-item"><div class="tip-num">3</div><div class="tip-text">Include project names and technologies used</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📋</span> Job Description</div>
+        <div class="presets">
+          <div class="presets-label">Quick Role Presets</div>
+          <div class="preset-chips">
+            <div class="preset-chip" onclick="loadPreset('ds')">Data Scientist</div>
+            <div class="preset-chip" onclick="loadPreset('ml')">ML Engineer</div>
+            <div class="preset-chip" onclick="loadPreset('web')">Full Stack Dev</div>
+            <div class="preset-chip" onclick="loadPreset('da')">Data Analyst</div>
+            <div class="preset-chip" onclick="loadPreset('be')">Backend Dev</div>
+            <div class="preset-chip" onclick="loadPreset('fe')">Frontend Dev</div>
+            <div class="preset-chip" onclick="loadPreset('devops')">DevOps</div>
+            <div class="preset-chip" onclick="loadPreset('android')">Android Dev</div>
+            <div class="preset-chip" onclick="loadPreset('aiml')">AI/ML Research</div>
+            <div class="preset-chip" onclick="loadPreset('cloud')">Cloud Architect</div>
+            <div class="preset-chip" onclick="loadPreset('cyber')">Cybersecurity</div>
+            <div class="preset-chip" onclick="loadPreset('pm')">Product Manager</div>
+          </div>
+        </div>
+        <textarea class="jd-textarea" id="jdInput" placeholder="Paste the full job description here...&#10;&#10;e.g. We are looking for a Data Scientist with Python, SQL, Machine Learning..."></textarea>
+        <div class="char-count" id="charCount">0 characters</div>
+      </div>
+      <div class="options-row">
+        <span class="options-title">Include in analysis</span>
+        <label class="option-check"><input type="checkbox" checked> <span>ATS Score</span></label>
+        <label class="option-check"><input type="checkbox" checked> <span>Course Recommendations</span></label>
+        <label class="option-check"><input type="checkbox" checked> <span>Career Paths</span></label>
+        <label class="option-check"><input type="checkbox"> <span>AI Rewriter</span></label>
+        <label class="option-check"><input type="checkbox"> <span>Interview Questions</span></label>
+      </div>
+      <div class="analyze-row">
+        <button class="btn-ghost" onclick="clearAll()">Clear All</button>
+        <button class="btn-builder" onclick="goTo('builder')">✨ Build Resume First</button>
+        <button class="btn-primary" id="analyzeBtn" onclick="startAnalysis()" disabled><span>⚡</span> Analyze Resume</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VIEW: DASHBOARD
+════════════════════════════════════ -->
+<div class="view" id="view-dashboard">
+  <div class="dash-page">
+    <div class="dash-header">
+      <div><h1>Your Resume Analysis</h1><p>Results ready</p></div>
+      <span class="badge-role" id="roleLabel">Analyzing...</span>
+    </div>
+    <div class="action-bar">
+      <p id="actionBarText">Loading your results...</p>
+      <div class="action-btns">
+        <button class="btn-sm" onclick="goTo('analyze')">⚡ Re-analyze</button>
+        <button class="btn-sm" style="background:var(--accent-light);color:var(--accent);border-color:var(--accent-pale)" onclick="goTo('builder')">✨ Build Resume</button>
+        <button class="btn-sm primary" onclick="window.print()">⬇ Download</button>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-big">
+        <div class="score-lbl">Resume Score</div>
+        <div class="score-num" id="scoreNum">0</div>
+        <div class="score-denom">/ 100</div>
+        <div class="score-msg" id="scoreMsg">Analyzing...</div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Skill Match</div><div class="metric-value" style="color:var(--accent)" id="matchNum">0%</div><div class="metric-bar-wrap"><div class="metric-bar" id="matchBar" style="background:var(--accent)"></div></div><div class="metric-sub" id="matchSub">—</div></div>
+        <div class="metric-card"><div class="metric-label">ATS Score</div><div class="metric-value" style="color:var(--amber)" id="atsNum">0</div><div class="metric-bar-wrap"><div class="metric-bar" id="atsBar" style="background:var(--amber)"></div></div><div class="metric-sub">Keyword match</div></div>
+        <div class="metric-card"><div class="metric-label">Missing Skills</div><div class="metric-value" style="color:var(--red)" id="missingCount">0</div><div class="metric-bar-wrap"><div class="metric-bar" id="missingBar" style="background:var(--red)"></div></div><div class="metric-sub" id="missingSub">—</div></div>
+      </div>
+    </div>
+    <div class="dash-grid">
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>✅</span> Matched Skills</div><span class="card-badge" style="background:var(--green-light);color:var(--green)" id="matchedBadge">0 matched</span></div>
+        <div class="skill-tags" id="matchedSkillsBox"></div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>❌</span> Missing Skills</div><span class="card-badge" style="background:var(--red-light);color:var(--red)" id="missingBadge">0 missing</span></div>
+        <div class="skill-tags" id="missingSkillsBox"></div>
+        <div style="margin-top:14px;padding:11px 13px;background:var(--amber-light);border-radius:8px;border:1px solid #fde68a">
+          <div style="font-size:.75rem;font-weight:700;color:var(--amber);margin-bottom:3px">💡 Quick Tip</div>
+          <div style="font-size:.8rem;color:var(--ink-soft)" id="quickTip">Add missing skills to boost your score.</div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>📡</span> Skill Radar</div></div>
+        <div class="radar-wrap"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>🧭</span> Career Paths</div></div>
+        <div class="career-list">
+          <div class="career-item top"><div class="career-rank">1</div><div class="career-info"><div class="career-role">Data Scientist</div><div class="career-match">92% match</div></div><div class="career-bar-wrap"><div class="career-bar" data-w="92"></div></div></div>
+          <div class="career-item"><div class="career-rank">2</div><div class="career-info"><div class="career-role">ML Engineer</div><div class="career-match">78% match</div></div><div class="career-bar-wrap"><div class="career-bar" data-w="78"></div></div></div>
+          <div class="career-item"><div class="career-rank">3</div><div class="career-info"><div class="career-role">Data Analyst</div><div class="career-match">85% match</div></div><div class="career-bar-wrap"><div class="career-bar" data-w="85"></div></div></div>
+        </div>
+      </div>
+      <div class="dcard full">
+        <div class="card-head"><div class="card-ttl"><span>📚</span> Course Recommendations</div><span class="card-badge">For missing skills</span></div>
+        <div class="course-list">
+          <div class="course-item"><div class="course-platform" style="background:#f0fdf4">🎓</div><div class="course-info"><div class="course-name">Deep Learning Specialization</div><div class="course-skill">Deep Learning, TensorFlow · deeplearning.ai</div></div><span class="course-link" onclick="window.open('https://www.coursera.org/specializations/deep-learning','_blank')">Coursera →</span></div>
+          <div class="course-item"><div class="course-platform" style="background:#fef2f2">▶️</div><div class="course-info"><div class="course-name">TensorFlow 2.0 Complete Course</div><div class="course-skill">TensorFlow, Keras · TechWithTim</div></div><span class="course-link" onclick="window.open('https://www.youtube.com/watch?v=tPYj3fFJGjk','_blank')">YouTube →</span></div>
+          <div class="course-item"><div class="course-platform" style="background:#eff6ff">🎓</div><div class="course-info"><div class="course-name">NLP Specialization</div><div class="course-skill">NLP, Transformers · deeplearning.ai</div></div><span class="course-link" onclick="window.open('https://www.coursera.org/specializations/natural-language-processing','_blank')">Coursera →</span></div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>🤖</span> ATS Checklist</div><span class="card-badge" style="background:var(--amber-light);color:var(--amber)" id="atsBadge">Score: 0/100</span></div>
+        <div class="ats-grid">
+          <div class="ats-item pass"><div class="ats-icon">✓</div><div class="ats-text">Contact info present</div></div>
+          <div class="ats-item pass"><div class="ats-icon">✓</div><div class="ats-text">Skills section found</div></div>
+          <div class="ats-item pass"><div class="ats-icon">✓</div><div class="ats-text">Education section found</div></div>
+          <div class="ats-item pass"><div class="ats-icon">✓</div><div class="ats-text">Good resume length</div></div>
+          <div class="ats-item fail"><div class="ats-icon">✗</div><div class="ats-text" id="atsMissing1">Missing keyword</div></div>
+          <div class="ats-item fail"><div class="ats-icon">✗</div><div class="ats-text" id="atsMissing2">Missing keyword</div></div>
+          <div class="ats-item fail"><div class="ats-icon">✗</div><div class="ats-text">No quantified achievements</div></div>
+          <div class="ats-item pass"><div class="ats-icon">✓</div><div class="ats-text">Projects section found</div></div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>✍️</span> AI Rewriter</div><span class="card-badge" style="background:var(--purple-light);color:var(--purple)">AI Powered</span></div>
+        <div class="rewrite-block">
+          <div class="rewrite-side rw-before"><div class="rewrite-label">Before</div><div class="rewrite-text">Worked on machine learning project using Python.</div></div>
+          <div class="rewrite-side rw-after"><div class="rewrite-label">After AI Rewrite</div><div class="rewrite-text">Built an ML classification model with Python & Scikit-learn achieving 92% accuracy on 10,000 samples.</div></div>
+        </div>
+        <div style="margin-top:11px;padding:9px 13px;background:var(--purple-light);border-radius:8px;border:1px solid #ddd6fe">
+          <div style="font-size:.76rem;color:var(--purple);font-weight:600">3 more bullet points can be improved ↗</div>
+        </div>
+      </div>
+      <div class="dcard full">
+        <div class="build-cta-card">
+          <div><h3>Want a stronger, ATS-optimized resume?</h3><p>Use our AI Resume Builder to create a complete resume addressing all your missing skills above — in minutes.</p></div>
+          <button class="btn-white-sm" onclick="goTo('builder')">✨ Build Better Resume →</button>
+        </div>
+      </div>
+      <div class="dcard full">
+        <div class="card-head"><div class="card-ttl"><span>🎤</span> Interview Questions</div><span class="card-badge">Based on job role</span></div>
+        <div class="iq-list">
+          <div class="iq-item"><div class="iq-num">1</div><div class="iq-text">Explain the difference between overfitting and underfitting, and how you handle each.</div></div>
+          <div class="iq-item"><div class="iq-num">2</div><div class="iq-text">You have a dataset with 80% class imbalance. Walk me through your approach to building a classifier.</div></div>
+          <div class="iq-item"><div class="iq-num">3</div><div class="iq-text">What is cross-validation and why is it important? Describe types you've used.</div></div>
+          <div class="iq-item"><div class="iq-num">4</div><div class="iq-text">Describe a machine learning project you built end-to-end, from data collection to deployment.</div></div>
+          <div class="iq-item"><div class="iq-num">5</div><div class="iq-text">What is the bias-variance tradeoff? How do Random Forest and Decision Trees differ in this regard?</div></div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>💰</span> Salary Estimator</div><span class="card-badge">India · Fresher</span></div>
+        <div class="salary-display"><div class="salary-range">₹8 LPA</div><div class="salary-div">—</div><div class="salary-range">₹12 LPA</div></div>
+        <div style="font-size:.78rem;color:var(--ink-faint);text-align:center">Data Scientist · 0–1 yr · India</div>
+      </div>
+      <div class="dcard">
+        <div class="card-head"><div class="card-ttl"><span>🗂</span> Portfolio Ideas</div><span class="card-badge">For Data Scientist</span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 13px;background:var(--paper);border-radius:8px;border:1px solid var(--border)"><span>🏠</span><div><div style="font-size:.875rem;font-weight:600">House Price Prediction</div><div style="font-size:.73rem;color:var(--ink-faint)">Regression · Python · Pandas</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 13px;background:var(--paper);border-radius:8px;border:1px solid var(--border)"><span>💬</span><div><div style="font-size:.875rem;font-weight:600">Sentiment Analysis</div><div style="font-size:.73rem;color:var(--ink-faint)">NLP · Transformers · Python</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 13px;background:var(--accent-light);border-radius:8px;border:1px solid var(--accent-pale)"><span>📋</span><div><div style="font-size:.875rem;font-weight:600;color:var(--accent)">Resume Skill Analyzer ← This project!</div><div style="font-size:.73rem;color:var(--accent);opacity:.7">NLP · Flask · spaCy</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VIEW: BUILDER
+════════════════════════════════════ -->
+<div class="view" id="view-builder">
+  <div class="builder-page">
+    <div class="builder-page-header">
+      <div class="page-badge"><span style="width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block"></span> AI-Powered</div>
+      <h1>Build Your Resume with AI</h1>
+      <p>Answer a few guided questions — we'll craft your complete ATS-optimized resume.</p>
+    </div>
+
+    <!-- WIZARD STEP TRACKER -->
+    <div class="wiz-steps" id="wizStepsBar">
+      <div class="wc-item"><div class="wc active" id="wc1">1</div><div class="wl active" id="wl1">Personal</div></div>
+      <div class="wln" id="wln1"></div>
+      <div class="wc-item"><div class="wc" id="wc2">2</div><div class="wl" id="wl2">Objective</div></div>
+      <div class="wln" id="wln2"></div>
+      <div class="wc-item"><div class="wc" id="wc3">3</div><div class="wl" id="wl3">Experience</div></div>
+      <div class="wln" id="wln3"></div>
+      <div class="wc-item"><div class="wc" id="wc4">4</div><div class="wl" id="wl4">Education</div></div>
+      <div class="wln" id="wln4"></div>
+      <div class="wc-item"><div class="wc" id="wc5">5</div><div class="wl" id="wl5">Projects</div></div>
+      <div class="wln" id="wln5"></div>
+      <div class="wc-item"><div class="wc" id="wc6">6</div><div class="wl" id="wl6">Skills</div></div>
+      <div class="wln" id="wln6"></div>
+      <div class="wc-item"><div class="wc" id="wc7">7</div><div class="wl" id="wl7">Extras</div></div>
+      <div class="wln" id="wln7"></div>
+      <div class="wc-item"><div class="wc" id="wc8">8</div><div class="wl" id="wl8">Generate</div></div>
+    </div>
+
+    <!-- STEP 1: PERSONAL INFO -->
+    <div class="wsec active" id="ws1">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">👤</div><div><h3>Personal Information</h3><p>Your contact details and professional identity.</p></div></div>
+      <div class="form-grid">
+        <div class="fg"><label>Full Name *</label><input id="w_name" placeholder="e.g. Mathirakshan S"/></div>
+        <div class="fg"><label>Target Job Role *</label><input id="w_role" placeholder="e.g. Full Stack Developer"/></div>
+        <div class="fg"><label>Email Address *</label><input id="w_email" type="email" placeholder="your@email.com"/></div>
+        <div class="fg"><label>Phone Number</label><input id="w_phone" placeholder="+91 99999 99999"/></div>
+        <div class="fg"><label>LinkedIn URL</label><input id="w_linkedin" placeholder="linkedin.com/in/yourname"/></div>
+        <div class="fg"><label>GitHub / Portfolio</label><input id="w_github" placeholder="github.com/yourname"/></div>
+        <div class="fg"><label>Location (City, State)</label><input id="w_location" placeholder="e.g. Namakkal, Tamil Nadu"/></div>
+        <div class="fg"><label>Website / Portfolio URL</label><input id="w_website" placeholder="e.g. yourportfolio.com"/></div>
+      </div>
+      <div class="form-nav"><div></div><button class="btn-primary" onclick="wNext(1)">Next: Career Objective →</button></div>
+    </div>
+
+    <!-- STEP 2: CAREER OBJECTIVE -->
+    <div class="wsec" id="ws2">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">🎯</div><div><h3>Career Objective / Summary</h3><p>A strong summary makes recruiters read further.</p></div></div>
+      <div class="form-grid">
+        <div class="fg full"><label>Professional Summary *</label><textarea id="w_summary" style="min-height:120px" placeholder="e.g. Passionate MERN Stack Developer with 2+ years of experience building scalable web applications. Proficient in React, Node.js and MongoDB. Seeking opportunities to deliver impactful user experiences in a growth-driven team."></textarea>
+          <button id="enhanceSummaryBtn" onclick="enhanceSummary()" style="margin-top:8px;padding:7px 16px;border-radius:8px;border:1.5px solid var(--accent-pale);background:var(--accent-light);color:var(--accent);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .2s">✨ AI Enhance</button>
+        </div>
+        <div class="fg"><label>Years of Experience</label>
+          <select id="w_exp_years" style="padding:11px 13px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.9rem;color:var(--ink);background:var(--surface)">
+            <option value="">Select...</option>
+            <option>Fresher (0 years)</option>
+            <option>Less than 1 year</option>
+            <option>1 – 2 years</option>
+            <option>2 – 5 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+        <div class="fg"><label>Availability / Notice Period</label><input id="w_notice" placeholder="e.g. Immediate / 30 days"/></div>
+        <div class="fg"><label>Employment Type Preferred</label>
+          <select id="w_emptype" style="padding:11px 13px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.9rem;color:var(--ink);background:var(--surface)">
+            <option value="">Select...</option>
+            <option>Full-Time</option>
+            <option>Part-Time</option>
+            <option>Internship</option>
+            <option>Freelance / Contract</option>
+            <option>Remote</option>
+          </select>
+        </div>
+        <div class="fg"><label>Expected Salary / Stipend</label><input id="w_salary" placeholder="e.g. ₹6-8 LPA or ₹15,000/month"/></div>
+      </div>
+      <div style="padding:13px 16px;background:var(--accent-light);border-radius:9px;border:1px solid var(--accent-pale);font-size:.84rem;color:var(--ink-soft);margin-bottom:14px">💡 <strong style="color:var(--ink)">Tip:</strong> Keep your summary 2–3 sentences. Mention your role, top skills, and career goal.</div>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(2)">← Back</button><button class="btn-primary" onclick="wNext(2)">Next: Work Experience →</button></div>
+    </div>
+
+    <!-- STEP 3: WORK EXPERIENCE -->
+    <div class="wsec" id="ws3">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">💼</div><div><h3>Work Experience</h3><p>Include jobs, internships, and freelance projects.</p></div></div>
+      <div id="expBlocks">
+        <div class="block-wrap" id="exp0">
+          <div class="block-title">Experience 1</div>
+          <div class="form-grid">
+            <div class="fg"><label>Job Title</label><input class="exp-title" placeholder="e.g. Software Developer Intern"/></div>
+            <div class="fg"><label>Company / Organisation</label><input class="exp-company" placeholder="e.g. Infosys, TCS"/></div>
+            <div class="fg"><label>Start Date</label><input class="exp-start" placeholder="Jun 2023"/></div>
+            <div class="fg"><label>End Date</label><input class="exp-end" placeholder="Dec 2023 / Present"/></div>
+            <div class="fg"><label>Location</label><input class="exp-location" placeholder="e.g. Chennai / Remote"/></div>
+            <div class="fg"><label>Employment Type</label><input class="exp-type" placeholder="e.g. Internship / Full-Time"/></div>
+            <div class="fg full"><label>Key Responsibilities & Achievements (AI will polish)</label><textarea class="exp-desc" placeholder="e.g. Built a churn prediction model using Python and Scikit-learn with 92% accuracy. Reduced manual reporting time by 40% using automated dashboards."></textarea></div>
+            <div class="fg full"><label>Technologies Used</label><input class="exp-tech" placeholder="e.g. Python, Flask, PostgreSQL, Docker"/></div>
+          </div>
+        </div>
+      </div>
+      <button class="add-block-btn" onclick="addExpBlock()">＋ Add Another Experience</button>
+      <div style="margin-top:14px;padding:13px 15px;background:var(--accent-light);border-radius:9px;border:1px solid var(--accent-pale);font-size:.84rem;color:var(--ink-soft)">💡 <strong style="color:var(--ink)">No full-time experience?</strong> Add internships, freelance work, or open-source contributions.</div>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(3)">← Back</button><button class="btn-primary" onclick="wNext(3)">Next: Education →</button></div>
+    </div>
+
+    <!-- STEP 4: EDUCATION -->
+    <div class="wsec" id="ws4">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">🎓</div><div><h3>Education</h3><p>List your degrees, diplomas, and courses.</p></div></div>
+      <div id="eduBlocks">
+        <div class="block-wrap" id="edu0">
+          <div class="block-title">Education 1</div>
+          <div class="form-grid">
+            <div class="fg"><label>Degree / Course</label><input class="edu-deg" placeholder="e.g. B.E. Artificial Intelligence & ML"/></div>
+            <div class="fg"><label>Institution Name</label><input class="edu-inst" placeholder="e.g. Mahendra Institute of Technology"/></div>
+            <div class="fg"><label>Year of Passing</label><input class="edu-year" placeholder="2021 – 2025"/></div>
+            <div class="fg"><label>CGPA / Percentage</label><input class="edu-grade" placeholder="e.g. 8.4 CGPA / 82%"/></div>
+            <div class="fg"><label>Location</label><input class="edu-loc" placeholder="e.g. Namakkal, Tamil Nadu"/></div>
+            <div class="fg"><label>Relevant Coursework</label><input class="edu-courses" placeholder="e.g. Data Structures, DBMS, ML, OS"/></div>
+          </div>
+        </div>
+      </div>
+      <button class="add-block-btn" onclick="addEduBlock()">＋ Add Another Education</button>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(4)">← Back</button><button class="btn-primary" onclick="wNext(4)">Next: Projects →</button></div>
+    </div>
+
+    <!-- STEP 5: PROJECTS -->
+    <div class="wsec" id="ws5">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">🚀</div><div><h3>Projects</h3><p>Showcase your personal, academic, or open-source projects.</p></div></div>
+      <div id="projectBlocks">
+        <div class="block-wrap" id="proj0">
+          <div class="block-title">Project 1</div>
+          <div class="form-grid">
+            <div class="fg"><label>Project Title</label><input class="proj-title" placeholder="e.g. ResumeRadar — AI Resume Analyzer"/></div>
+            <div class="fg"><label>Role / Contribution</label><input class="proj-role" placeholder="e.g. Solo Developer / Team Lead"/></div>
+            <div class="fg"><label>Technologies Used</label><input class="proj-tech" placeholder="e.g. React, Node.js, MongoDB, Claude API"/></div>
+            <div class="fg"><label>Duration</label><input class="proj-dur" placeholder="e.g. Jan 2025 – Mar 2025"/></div>
+            <div class="fg full"><label>Description & Impact</label><textarea class="proj-desc" placeholder="e.g. Built an AI-powered resume analyzer that scores resumes against job descriptions using NLP. Achieved 95% keyword match accuracy. Deployed on Vercel with 200+ users."></textarea></div>
+            <div class="fg"><label>GitHub / Live Link</label><input class="proj-link" placeholder="e.g. github.com/you/project"/></div>
+          </div>
+        </div>
+      </div>
+      <button class="add-block-btn" onclick="addProjectBlock()">＋ Add Another Project</button>
+      <div style="margin-top:14px;padding:13px 15px;background:var(--green-light);border-radius:9px;border:1px solid var(--green-pale);font-size:.84rem;color:var(--ink-soft)">💡 <strong style="color:var(--ink)">Recruiter tip:</strong> Projects are the #1 differentiator for freshers. Add 2–3 strong ones with measurable results.</div>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(5)">← Back</button><button class="btn-primary" onclick="wNext(5)">Next: Skills →</button></div>
+    </div>
+
+    <!-- STEP 6: SKILLS -->
+    <div class="wsec" id="ws6">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">⚡</div><div><h3>Skills & Certifications</h3><p>Select technical skills and add your certifications.</p></div></div>
+      <div class="fg" style="margin-bottom:18px">
+        <label>Click to select your skills</label>
+        <div class="skill-chips" id="skillPicker"></div>
+      </div>
+      <div class="fg" style="margin-bottom:18px">
+        <label>Or type a custom skill + Enter</label>
+        <input id="customSkillInput" placeholder="e.g. Power BI, Tableau, Rust..." onkeydown="addCustomSkill(event)"/>
+      </div>
+      <div class="fg" style="margin-bottom:18px">
+        <label>Selected Skills <span id="skillCount" style="color:var(--ink-faint);font-weight:400">(0)</span></label>
+        <div class="skill-chips" id="selectedBox"><span style="font-size:.84rem;color:var(--ink-faint)">No skills selected yet.</span></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Programming Languages</label><input id="w_prog_langs" placeholder="e.g. Python, JavaScript, Java, C++"/></div>
+        <div class="fg"><label>Frameworks & Libraries</label><input id="w_frameworks" placeholder="e.g. React, Node.js, TensorFlow, Flask"/></div>
+        <div class="fg"><label>Tools & Platforms</label><input id="w_tools" placeholder="e.g. Git, Docker, Postman, Figma"/></div>
+        <div class="fg"><label>Databases</label><input id="w_databases" placeholder="e.g. MySQL, MongoDB, PostgreSQL, Redis"/></div>
+        <div class="fg"><label>Soft Skills</label><input id="w_soft" placeholder="e.g. Leadership, Problem-solving, Teamwork"/></div>
+        <div class="fg"><label>Languages Known</label><input id="w_languages" placeholder="e.g. English (Fluent), Tamil (Native)"/></div>
+        <div class="fg full"><label>Certifications</label><textarea id="w_certs" style="min-height:80px" placeholder="e.g. AWS Cloud Practitioner (2024)&#10;Google Data Analytics Certificate (Coursera, 2023)&#10;Meta Front-End Developer (Coursera, 2024)"></textarea></div>
+      </div>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(6)">← Back</button><button class="btn-primary" onclick="wNext(6)">Next: Extras →</button></div>
+    </div>
+
+    <!-- STEP 7: EXTRAS -->
+    <div class="wsec" id="ws7">
+      <div class="wiz-section-header"><div class="wiz-sec-icon">🌟</div><div><h3>Achievements, Extracurriculars & References</h3><p>Stand out with awards, activities, and a reference.</p></div></div>
+      <div class="form-grid">
+        <div class="fg full"><label>Achievements & Awards</label><textarea id="w_achievements" style="min-height:90px" placeholder="e.g. • Winner — CATCH '26 Hackathon (2026)&#10;• Rank 3 — State Level Coding Contest, Anna University (2024)&#10;• Published paper on NLP at IEEE conference (2025)"></textarea></div>
+        <div class="fg full"><label>Extracurricular Activities & Leadership</label><textarea id="w_extra" style="min-height:80px" placeholder="e.g. • Technical Lead — Coding Club, Mahendra Institute of Technology&#10;• Volunteer — NSS, organized 3 community drives&#10;• Participant — Smart India Hackathon 2024"></textarea></div>
+        <div class="fg full"><label>Hobbies & Interests (optional)</label><textarea id="w_hobbies" style="min-height:60px" placeholder="e.g. Open-source contribution, Competitive programming, Reading tech blogs, Chess"/></textarea></div>
+        <div class="fg"><label>Reference Name</label><input id="w_ref_name" placeholder="e.g. Dr. P. Anand Kumar"/></div>
+        <div class="fg"><label>Reference Designation & Organization</label><input id="w_ref_org" placeholder="e.g. HOD, Dept. of AI&ML, MIT Namakkal"/></div>
+        <div class="fg"><label>Reference Email</label><input id="w_ref_email" type="email" placeholder="ref@college.edu"/></div>
+        <div class="fg"><label>Reference Phone</label><input id="w_ref_phone" placeholder="+91 99999 99999"/></div>
+        <div class="fg full"><label>Declaration (auto-added if blank)</label><textarea id="w_declaration" style="min-height:60px" placeholder="I hereby declare that all the information provided above is true and correct to the best of my knowledge and belief."></textarea></div>
+      </div>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(7)">← Back</button><button class="btn-primary" onclick="wNext(7)">Review & Generate →</button></div>
+    </div>
+
+    <!-- STEP 8: GENERATE -->
+    <div class="wsec" id="ws8">
+      <div class="gen-box">
+        <div class="big-icon">🚀</div>
+        <h2>Ready to Generate!</h2>
+        <p>AI will build your complete professional resume. Review your summary below.</p>
+        <div class="summary-box" id="wizardSummary"></div>
+        <button class="btn-primary" style="font-size:1rem;padding:15px 40px" onclick="generateResume()">✨ Generate My Resume</button>
+      </div>
+      <div class="form-nav"><button class="btn-ghost" onclick="wBack(8)">← Edit Extras</button><div></div></div>
+    </div>
+
+    <!-- RESUME OUTPUT -->
+    <div class="resume-output-wrap" id="resumeOutput">
+
+      <!-- TOP ACTION BAR -->
+      <div class="resume-actions">
+        <button class="btn-ghost" onclick="backToBuilder()">← Edit Form</button>
+        <button class="btn-ghost" onclick="goTo('analyze')">🔍 Analyze Resume</button>
+        <button class="resume-style-toggle" onclick="toggleStylePanel()" id="styleToggleBtn">
+          🎨 Change Style
+        </button>
+        <button class="btn-download" onclick="downloadResumePDF()">⬇ Download PDF</button>
+      </div>
+
+      <!-- STYLE EDITOR PANEL -->
+      <div class="style-panel" id="stylePanel">
+        <div class="style-panel-inner">
+          <div class="style-panel-title">🎨 Resume Style Editor</div>
+
+          <!-- TEMPLATE GRID -->
+          <div class="style-section-label">Choose Template</div>
+          <div class="template-grid">
+            <div class="tpl-card active" onclick="applyTemplate('classic')" id="tpl-classic">
+              <div class="tpl-preview tpl-classic-prev">
+                <div class="tp-bar" style="background:#0f0f0f;height:18px;border-radius:2px;margin-bottom:5px"></div>
+                <div class="tp-line" style="width:60%"></div>
+                <div class="tp-line" style="width:80%;margin-top:4px"></div>
+                <div class="tp-line" style="width:70%;margin-top:4px"></div>
+              </div>
+              <div class="tpl-name">Classic</div>
+            </div>
+            <div class="tpl-card" onclick="applyTemplate('modern')" id="tpl-modern">
+              <div class="tpl-preview" style="background:#1e40af;border-radius:4px 4px 0 0;padding:8px">
+                <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);margin:0 auto 4px"></div>
+                <div class="tp-line" style="width:70%;background:rgba(255,255,255,.5);margin:0 auto 3px"></div>
+                <div class="tp-line" style="width:50%;background:rgba(255,255,255,.3);margin:0 auto"></div>
+              </div>
+              <div class="tpl-name">Modern Blue</div>
+            </div>
+            <div class="tpl-card" onclick="applyTemplate('minimal')" id="tpl-minimal">
+              <div class="tpl-preview" style="background:#fff;border:1px solid #e5e5e3">
+                <div class="tp-line" style="width:55%;height:3px;background:#111;margin-bottom:6px"></div>
+                <div class="tp-line" style="width:85%"></div>
+                <div class="tp-line" style="width:65%;margin-top:3px"></div>
+                <div style="height:1px;background:#e5e5e3;margin:6px 0"></div>
+                <div class="tp-line" style="width:45%"></div>
+              </div>
+              <div class="tpl-name">Minimal</div>
+            </div>
+            <div class="tpl-card" onclick="applyTemplate('executive')" id="tpl-executive">
+              <div class="tpl-preview" style="background:#0f172a">
+                <div class="tp-line" style="width:70%;background:rgba(255,255,255,.7);height:3px;margin-bottom:6px"></div>
+                <div class="tp-line" style="width:50%;background:rgba(255,255,255,.4)"></div>
+                <div style="display:flex;gap:4px;margin-top:6px">
+                  <div style="width:36%;height:40px;background:rgba(255,255,255,.08);border-radius:2px"></div>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                    <div class="tp-line" style="background:rgba(255,255,255,.3)"></div>
+                    <div class="tp-line" style="background:rgba(255,255,255,.2);width:80%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tpl-name">Executive Dark</div>
+            </div>
+            <div class="tpl-card" onclick="applyTemplate('creative')" id="tpl-creative">
+              <div class="tpl-preview" style="background:linear-gradient(135deg,#7c3aed,#2563eb)">
+                <div class="tp-line" style="width:65%;background:rgba(255,255,255,.7);height:3px;margin-bottom:5px"></div>
+                <div class="tp-line" style="width:80%;background:rgba(255,255,255,.4)"></div>
+                <div style="display:flex;gap:3px;margin-top:5px;flex-wrap:wrap">
+                  <div style="padding:1px 4px;background:rgba(255,255,255,.2);border-radius:2px;font-size:.4rem;color:#fff">Python</div>
+                  <div style="padding:1px 4px;background:rgba(255,255,255,.2);border-radius:2px;font-size:.4rem;color:#fff">React</div>
+                </div>
+              </div>
+              <div class="tpl-name">Creative</div>
+            </div>
+            <div class="tpl-card" onclick="applyTemplate('corporate')" id="tpl-corporate">
+              <div class="tpl-preview" style="background:#fff;border-left:4px solid #059669">
+                <div style="padding-left:6px">
+                  <div class="tp-line" style="width:65%;height:3px;background:#059669;margin-bottom:5px"></div>
+                  <div class="tp-line" style="width:85%"></div>
+                  <div class="tp-line" style="width:60%;margin-top:3px"></div>
+                </div>
+              </div>
+              <div class="tpl-name">Corporate Green</div>
+            </div>
+          </div>
+
+          <!-- FONT SIZE -->
+          <div class="style-section-label" style="margin-top:18px">Font Size</div>
+          <div class="style-row">
+            <button class="size-btn" onclick="changeFontSize('sm')">Small</button>
+            <button class="size-btn active" onclick="changeFontSize('md')">Medium</button>
+            <button class="size-btn" onclick="changeFontSize('lg')">Large</button>
+          </div>
+
+          <!-- SPACING -->
+          <div class="style-section-label" style="margin-top:14px">Section Spacing</div>
+          <div class="style-row">
+            <button class="size-btn" onclick="changeSpacing('compact')">Compact</button>
+            <button class="size-btn active" onclick="changeSpacing('normal')">Normal</button>
+            <button class="size-btn" onclick="changeSpacing('relaxed')">Relaxed</button>
+          </div>
+
+          <!-- ACCENT COLOR -->
+          <div class="style-section-label" style="margin-top:14px">Accent Color</div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background:#0f0f0f" onclick="changeAccent('#0f0f0f','#0f0f0f')" title="Charcoal"></div>
+            <div class="swatch" style="background:#2563eb" onclick="changeAccent('#2563eb','#1d4ed8')" title="Blue"></div>
+            <div class="swatch" style="background:#059669" onclick="changeAccent('#059669','#047857')" title="Green"></div>
+            <div class="swatch" style="background:#7c3aed" onclick="changeAccent('#7c3aed','#6d28d9')" title="Purple"></div>
+            <div class="swatch" style="background:#dc2626" onclick="changeAccent('#dc2626','#b91c1c')" title="Red"></div>
+            <div class="swatch" style="background:#d97706" onclick="changeAccent('#d97706','#b45309')" title="Amber"></div>
+            <div class="swatch" style="background:#0e7490" onclick="changeAccent('#0e7490','#0c6384')" title="Teal"></div>
+            <div class="swatch" style="background:#be185d" onclick="changeAccent('#be185d','#9d174d')" title="Pink"></div>
+          </div>
+
+          <button class="btn-download" style="width:100%;justify-content:center;margin-top:18px" onclick="downloadResumePDF()">⬇ Download PDF</button>
+        </div>
+      </div>
+
+      <!-- RESUME PAPER -->
+      <div class="resume-paper" id="resumePaper"></div>
+
+      <div class="analyze-cta-box">
+        <p>Want to know how well this resume matches a job posting?</p>
+        <button class="btn-primary" onclick="goTo('analyze')">⚡ Analyze Against a Job Description →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
