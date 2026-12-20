@@ -149,16 +149,13 @@ export default function AnalyzePage() {
     ]
   );
 
-  const handleFileSelected = useCallback(
-    (selected: File) => {
-      setFile(selected);
-      setErrorMsg(null);
-      if (jobDescription.trim()) {
-        void runAnalysis(selected);
-      }
-    },
-    [jobDescription, runAnalysis]
-  );
+  const handleFileSelected = useCallback((selected: File) => {
+    setFile(selected);
+    setErrorMsg(null);
+    toast.success("Resume ready", {
+      description: `${selected.name} — choose your job description and modules, then click Run Full Analysis.`,
+    });
+  }, []);
 
   const applyPreset = (presetId: string) => {
     const preset = ROLE_PRESETS.find((p) => p.id === presetId);
@@ -235,14 +232,9 @@ export default function AnalyzePage() {
                     <span className="truncate">{file.name}</span>
                   </span>
                   <div className="flex items-center gap-2">
-                    <Button
-                      variant="primary"
-                      size="xs"
-                      disabled={loading}
-                      onClick={() => void runAnalysis(file)}
-                    >
-                      {loading ? "Analyzing…" : "Re-analyze"}
-                    </Button>
+                    <Chip variant="caption" color="lime">
+                      Ready
+                    </Chip>
                     <Button
                       variant="ghost"
                       size="xs"
@@ -254,8 +246,12 @@ export default function AnalyzePage() {
                 </div>
               )}
               <p className="text-caption-1-regular text-text-tertiary">
-                Uploading a .pdf or .docx automatically analyzes your resume
-                against the selected job description.
+                Upload a .pdf or .docx (max 5 MB), choose your job description
+                and diagnostic modules, then click{" "}
+                <strong className="font-medium text-text-primary">
+                  Run Full Analysis
+                </strong>
+                .
               </p>
             </div>
           ) : (
