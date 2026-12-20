@@ -29,6 +29,8 @@ type UploadPhase = "idle" | "uploading" | "complete";
 type StaggerState = "shown" | "hiding" | "hidden";
 
 export interface FileUploadProps {
+  /** Called immediately when a valid file is chosen or dropped. */
+  onFileSelect?: (file: File) => void;
   /** Called after the progress and success states finish. */
   onUploadComplete?: (file: File) => void;
   /** Accepted filename extensions without dots. */
@@ -117,6 +119,7 @@ function ringPath(width: number, height: number, inset: number, radius: number) 
 }
 
 export function FileUpload({
+  onFileSelect,
   onUploadComplete,
   allowedExtensions = DEFAULT_EXTENSIONS,
   maxBytes = DEFAULT_MAX_BYTES,
@@ -165,28 +168,29 @@ export function FileUpload({
     }
 
     setFile(nextFile);
+    onFileSelect?.(nextFile);
     setProgress(0);
     setPhase("uploading");
 
     let value = 0;
     const tick = () => {
-      value = Math.min(100, value + 2 + Math.random() * 5);
+      value = Math.min(100, value + 22 + Math.random() * 14);
       setProgress(Math.round(value));
       if (value < 100) {
-        timers.current.push(setTimeout(tick, 90));
+        timers.current.push(setTimeout(tick, 45));
         return;
       }
 
       setPhase("complete");
+      onUploadComplete?.(nextFile);
       timers.current.push(
         setTimeout(() => {
-          onUploadComplete?.(nextFile);
           setPhase("idle");
           setFile(null);
-        }, 1600),
+        }, 550),
       );
     };
-    timers.current.push(setTimeout(tick, 250));
+    timers.current.push(setTimeout(tick, 60));
   };
 
   const busy = phase !== "idle";

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  RiArrowDownLine,
   RiDeleteBinLine,
   RiFileTextLine,
   RiRadarLine,
@@ -48,6 +49,8 @@ export default function AnalyzePage() {
   const [resultSource, setResultSource] = useState<string>("");
   const [resultRole, setResultRole] = useState<string>("");
 
+  const resultsRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const activeId = getActiveScanId();
     if (!activeId) return;
@@ -59,6 +62,104 @@ export default function AnalyzePage() {
     }
   }, []);
 
+  const scrollToResults = useCallback(() => {
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    });
+  }, []);
+
+  const runAnalysis = useCallback(
+    async (overrideFile?: File) => {
+      setErrorMsg(null);
+      const activeFile = overrideFile ?? file;
+
+      if (!jobDescription.trim()) {
+        setErrorMsg("Please paste a job description to compare against.");
+        toast.error("Job description required");
+        return;
+      }
+      if (!overrideFile && mode === "file" && !activeFile) {
+        setErrorMsg("Please upload a .pdf or .docx resume file first.");
+        toast.error("No resume uploaded");
+        return;
+      }
+      if (!overrideFile && mode === "text" && resumeText.trim().length < 20) {
+        setErrorMsg("Please paste your resume text (or load the sample resume).");
+        toast.error("Resume text required");
+        return;
+      }
+
+      const opts = {
+        include_ats: includeAts,
+        include_courses: includeCourses,
+        include_career_paths: includeCareerPaths,
+        include_rewriter: includeRewriter,
+        include_interview_questions: includeInterview,
+      };
+
+      setLoading(true);
+      try {
+        const useFile = Boolean(overrideFile) || (mode === "file" && activeFile);
+        const sourceLabel =
+          useFile && activeFile ? activeFile.name : "Pasted resume text";
+        const data =
+          useFile && activeFile
+            ? await analyzeFile(activeFile, jobDescription, opts)
+            : await analyzeText(resumeText, jobDescription, opts);
+
+        setResult(data);
+        setResultSource(sourceLabel);
+        setResultRole(targetRole.trim() || "Target Role");
+        saveScan({
+          id: `scan_${Date.now()}`,
+          createdAt: new Date().toISOString(),
+          targetRole: targetRole.trim() || "Target Role",
+          sourceLabel,
+          result: data,
+        });
+        toast.success("Analysis ready", {
+          description: `Score ${data.resume_score}/100 · ATS ${data.ats_score}%`,
+        });
+        scrollToResults();
+      } catch (err) {
+        const message =
+          err instanceof ApiError
+            ? err.message
+            : "Something went wrong while analyzing your resume.";
+        setErrorMsg(message);
+        toast.error("Analysis failed", { description: message });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [
+      file,
+      mode,
+      resumeText,
+      jobDescription,
+      targetRole,
+      includeAts,
+      includeCourses,
+      includeCareerPaths,
+      includeRewriter,
+      includeInterview,
+      scrollToResults,
+    ]
+  );
+
+  const handleFileSelected = useCallback(
+    (selected: File) => {
+      setFile(selected);
+      setErrorMsg(null);
+      if (jobDescription.trim()) {
+        void runAnalysis(selected);
+      }
+    },
+    [jobDescription, runAnalysis]
+  );
+
   const applyPreset = (presetId: string) => {
     const preset = ROLE_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
@@ -66,81 +167,37 @@ export default function AnalyzePage() {
     setJobDescription(preset.description);
   };
 
-  const handleAnalyze = async () => {
-    setErrorMsg(null);
-    if (!jobDescription.trim()) {
-      setErrorMsg("Please paste a job description to compare against.");
-      return;
-    }
-    if (mode === "file" && !file) {
-      setErrorMsg("Please upload a .pdf or .docx resume file first.");
-      return;
-    }
-    if (mode === "text" && resumeText.trim().length < 20) {
-      setErrorMsg("Please paste your resume text (or load the sample resume).");
-      return;
-    }
-
-    const opts = {
-      include_ats: includeAts,
-      include_courses: includeCourses,
-      include_career_paths: includeCareerPaths,
-      include_rewriter: includeRewriter,
-      include_interview_questions: includeInterview,
-    };
-
-    setLoading(true);
-    try {
-      const sourceLabel =
-        mode === "file" && file ? file.name : "Pasted resume text";
-      const data =
-        mode === "file" && file
-          ? await analyzeFile(file, jobDescription, opts)
-          : await analyzeText(resumeText, jobDescription, opts);
-
-      setResult(data);
-      setResultSource(sourceLabel);
-      setResultRole(targetRole.trim() || "Target Role");
-      saveScan({
-        id: `scan_${Date.now()}`,
-        createdAt: new Date().toISOString(),
-        targetRole: targetRole.trim() || "Target Role",
-        sourceLabel,
-        result: data,
-      });
-      toast.success("Analysis complete", {
-        description: `Score ${data.resume_score}/100 · ATS ${data.ats_score}%`,
-      });
-    } catch (err) {
-      const message =
-        err instanceof ApiError
-          ? err.message
-          : "Something went wrong while analyzing your resume.";
-      setErrorMsg(message);
-      toast.error("Analysis failed", { description: message });
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <AppShell
       title="Analyze & Match Workspace"
       description="Upload a PDF or Word resume — or paste plain text — to get an instant ATS match report and actionable recommendations."
       actions={
-        result && (
-          <Button
-            variant="secondary"
-            size="small"
-            leadingIcon={RiDeleteBinLine}
-            onClick={() => {
-              setResult(null);
-              setErrorMsg(null);
-            }}
-          >
-            New Scan
-          </Button>
-        )
+        <div className="flex flex-wrap items-center gap-2">
+          {result && (
+            <>
+              <Button
+                variant="secondary"
+                size="small"
+                leadingIcon={RiArrowDownLine}
+                onClick={scrollToResults}
+              >
+                Jump to Results
+              </Button>
+              <Button
+                variant="ghost"
+                size="small"
+                leadingIcon={RiDeleteBinLine}
+                onClick={() => {
+                  setResult(null);
+                  setFile(null);
+                  setErrorMsg(null);
+                }}
+              >
+                New Scan
+              </Button>
+            </>
+          )}
+        </div>
       }
     >
       {/* Input Workspace */}
@@ -169,30 +226,36 @@ export default function AnalyzePage() {
               <FileUpload
                 allowedExtensions={["pdf", "docx"]}
                 maxBytes={5 * 1024 * 1024}
-                onUploadComplete={(uploaded) => {
-                  setFile(uploaded);
-                  setErrorMsg(null);
-                  toast.success("Resume ready", { description: uploaded.name });
-                }}
+                onFileSelect={handleFileSelected}
               />
               {file && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-separator-border bg-background-secondary-default px-3 py-2">
-                  <span className="inline-flex min-w-0 items-center gap-2 text-body-medium text-text-primary">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-separator-border bg-background-secondary-default px-3 py-2.5">
+                  <span className="inline-flex min-w-0 flex-1 items-center gap-2 text-body-medium text-text-primary">
                     <RiFileTextLine className="size-4 shrink-0 text-accent-500" aria-hidden />
                     <span className="truncate">{file.name}</span>
                   </span>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => setFile(null)}
-                  >
-                    Remove
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="primary"
+                      size="xs"
+                      disabled={loading}
+                      onClick={() => void runAnalysis(file)}
+                    >
+                      {loading ? "Analyzing…" : "Re-analyze"}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => setFile(null)}
+                    >
+                      Remove
+                    </Button>
+                  </div>
                 </div>
               )}
               <p className="text-caption-1-regular text-text-tertiary">
-                Supports text-based .pdf and .docx up to 5 MB. Files stay in
-                memory only and are never saved to disk.
+                Uploading a .pdf or .docx automatically analyzes your resume
+                against the selected job description.
               </p>
             </div>
           ) : (
@@ -222,6 +285,15 @@ export default function AnalyzePage() {
                 showCount
                 maxLength={50000}
               />
+            </div>
+          )}
+
+          {errorMsg && (
+            <div
+              role="alert"
+              className="rounded-xl border border-border-error-default bg-status-rose-background px-4 py-3 text-body-medium text-status-rose-text"
+            >
+              {errorMsg}
             </div>
           )}
         </div>
@@ -320,15 +392,6 @@ export default function AnalyzePage() {
           />
         </div>
 
-        {errorMsg && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border border-border-error-default bg-status-rose-background px-4 py-3 text-body-medium text-status-rose-text"
-          >
-            {errorMsg}
-          </div>
-        )}
-
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-separator-border pt-5">
           <span className="inline-flex items-center gap-2 text-caption-1-regular text-text-secondary">
             <RiUploadCloud2Line className="size-4 text-foreground-icon-tertiary" aria-hidden />
@@ -338,7 +401,7 @@ export default function AnalyzePage() {
             variant="primary"
             leadingIcon={loading ? undefined : RiRadarLine}
             disabled={loading}
-            onClick={handleAnalyze}
+            onClick={() => void runAnalysis()}
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -352,14 +415,29 @@ export default function AnalyzePage() {
         </div>
       </section>
 
-      {/* Results */}
-      {result && (
-        <AnalysisResults
-          result={result}
-          sourceLabel={resultSource}
-          targetRole={resultRole}
-        />
+      {/* Live Loading State */}
+      {loading && (
+        <section className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-10 text-center shadow-card">
+          <Spinner size="lg" />
+          <p className="text-headline-medium text-text-primary">
+            Analyzing your resume…
+          </p>
+          <p className="text-body-regular text-text-secondary">
+            Parsing sections, matching skills, and running the 12-point ATS checklist.
+          </p>
+        </section>
       )}
+
+      {/* Results Anchor */}
+      <div ref={resultsRef} id="results" className="scroll-mt-28">
+        {result && !loading && (
+          <AnalysisResults
+            result={result}
+            sourceLabel={resultSource}
+            targetRole={resultRole}
+          />
+        )}
+      </div>
     </AppShell>
   );
 }

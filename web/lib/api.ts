@@ -7,9 +7,17 @@ import type {
   ResumeBuilderData,
 } from "@/lib/types";
 
-export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
-).replace(/\/$/, "");
+/**
+ * Use an explicit NEXT_PUBLIC_API_URL when configured for direct cross-origin
+ * calls; otherwise route through Next.js same-origin /api/* handlers so local
+ * dev, mobile LAN previews, Docker, and Vercel work without CORS or localhost errors.
+ */
+const DIRECT_API_BASE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
+export const API_BASE_URL = DIRECT_API_BASE || "";
+
+function endpoint(proxyPath: string, directPath: string): string {
+  return DIRECT_API_BASE ? `${DIRECT_API_BASE}${directPath}` : proxyPath;
+}
 
 export class ApiError extends Error {
   code: string;
@@ -46,12 +54,12 @@ async function parseError(res: Response): Promise<ApiError> {
 }
 
 async function requestJson<T>(
-  path: string,
+  url: string,
   init: RequestInit = {}
 ): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${API_BASE_URL}${path}`, init);
+    res = await fetch(url, init);
   } catch {
     throw new ApiError(
       "NETWORK_ERROR",
@@ -66,7 +74,9 @@ async function requestJson<T>(
 }
 
 export function fetchHealth(): Promise<HealthResponse> {
-  return requestJson<HealthResponse>("/health", { cache: "no-store" });
+  return requestJson<HealthResponse>(endpoint("/api/health", "/health"), {
+    cache: "no-store",
+  });
 }
 
 export interface AnalyzeOptions {
@@ -93,7 +103,10 @@ export function analyzeFile(
     "include_interview_questions",
     String(options.include_interview_questions)
   );
-  return requestJson<AnalyzeResponse>("/analyze", { method: "POST", body: form });
+  return requestJson<AnalyzeResponse>(endpoint("/api/analyze", "/analyze"), {
+    method: "POST",
+    body: form,
+  });
 }
 
 export function analyzeText(
@@ -101,15 +114,18 @@ export function analyzeText(
   jobDescription: string,
   options: AnalyzeOptions
 ): Promise<AnalyzeResponse> {
-  return requestJson<AnalyzeResponse>("/analyze-text", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      resume_text: resumeText,
-      job_description: jobDescription,
-      ...options,
-    }),
-  });
+  return requestJson<AnalyzeResponse>(
+    endpoint("/api/analyze-text", "/analyze-text"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        resume_text: resumeText,
+        job_description: jobDescription,
+        ...options,
+      }),
+    }
+  );
 }
 
 export function extractResumeFile(file: File): Promise<{
@@ -122,7 +138,10 @@ export function extractResumeFile(file: File): Promise<{
 }> {
   const form = new FormData();
   form.append("resume", file);
-  return requestJson("/api/resume/extract", { method: "POST", body: form });
+  return requestJson(endpoint("/api/resume/extract", "/api/resume/extract"), {
+    method: "POST",
+    body: form,
+  });
 }
 
 export async function exportResumeDocx(
@@ -130,15 +149,18 @@ export async function exportResumeDocx(
 ): Promise<{ blob: Blob; filename: string }> {
   let res: Response;
   try {
-    res = await fetch(`${API_BASE_URL}/api/resume/export-docx`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    res = await fetch(
+      endpoint("/api/resume/export-docx", "/api/resume/export-docx"),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
   } catch {
     throw new ApiError(
       "NETWORK_ERROR",
-      `Cannot reach backend at ${API_BASE_URL}.`,
+      "Unable to reach the export service right now. Please try again in a moment.",
       0
     );
   }
@@ -159,11 +181,14 @@ export function enhanceSummary(payload: {
   skills: string[];
   experience: { title: string; company: string; desc: string }[];
 }): Promise<{ success: boolean; enhanced_summary: string }> {
-  return requestJson("/enhance-summary", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  return requestJson(
+    endpoint("/api/rewrite/enhance-summary", "/enhance-summary"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }
+  );
 }
 
 export function rewriteBullet(payload: {
@@ -171,7 +196,7 @@ export function rewriteBullet(payload: {
   role: string;
   context: string;
 }): Promise<{ success: boolean; improved: string }> {
-  return requestJson("/rewrite-bullet", {
+  return requestJson(endpoint("/api/rewrite/bullet", "/rewrite-bullet"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -179,20 +204,24 @@ export function rewriteBullet(payload: {
 }
 
 export function fetchAuthConfig(): Promise<AuthConfigResponse> {
-  return requestJson<AuthConfigResponse>("/api/auth/config", {
-    cache: "no-store",
-  });
+  return requestJson<AuthConfigResponse>(
+    endpoint("/api/auth/config", "/api/auth/config"),
+    { cache: "no-store" }
+  );
 }
 
 export function loginAccount(
   email: string,
   password: string
 ): Promise<AuthResponse> {
-  return requestJson<AuthResponse>("/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
+  return requestJson<AuthResponse>(
+    endpoint("/api/auth/login", "/api/auth/login"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    }
+  );
 }
 
 export function signupAccount(
@@ -200,20 +229,25 @@ export function signupAccount(
   email: string,
   password: string
 ): Promise<AuthResponse> {
-  return requestJson<AuthResponse>("/api/auth/signup", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email, password }),
-  });
+  return requestJson<AuthResponse>(
+    endpoint("/api/auth/signup", "/api/auth/signup"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password }),
+    }
+  );
 }
 
 export function fetchCurrentUser(token: string): Promise<AuthUser> {
-  return requestJson<AuthUser>("/api/auth/me", {
+  return requestJson<AuthUser>(endpoint("/api/auth/me", "/api/auth/me"), {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });
 }
 
 export function logoutAccount(): Promise<{ success: boolean }> {
-  return requestJson("/api/auth/logout", { method: "POST" });
+  return requestJson(endpoint("/api/auth/logout", "/api/auth/logout"), {
+    method: "POST",
+  });
 }
