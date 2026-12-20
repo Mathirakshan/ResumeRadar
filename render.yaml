@@ -1,10 +1,9 @@
 services:
   - type: web
-    name: resumeradar-api
+    name: resumeradar
     runtime: docker
-    rootDir: backend
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /health
+    healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: APP_ENV
@@ -13,12 +12,8 @@ services:
         value: "false"
       - key: LOG_FORMAT
         value: json
-      - key: WEB_CONCURRENCY
-        value: "2"
       - key: AUTH_SECRET_KEY
         generateValue: true
-      - key: CORS_ORIGINS
-        sync: false
       - key: AI_PROVIDER
         value: none
       - key: AI_API_KEY
@@ -27,14 +22,3 @@ services:
         value: https://api.openai.com/v1
       - key: AI_MODEL
         value: gpt-4o-mini
-
-  - type: web
-    name: resumeradar-web
-    runtime: docker
-    rootDir: web
-    dockerfilePath: ./Dockerfile
-    healthCheckPath: /
-    autoDeploy: true
-    envVars:
-      - key: NEXT_PUBLIC_API_URL
-        sync: false
