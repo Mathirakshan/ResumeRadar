@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+web/node_modules/
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+
+# Build & caches
+.next/
+web/.next/
+web/out/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+**/.ruff_cache/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript
+*.tsbuildinfo
+web/next-env.d.ts

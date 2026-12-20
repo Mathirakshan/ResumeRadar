@@ -1,0 +1,858 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ResumeRadar - Diagnostic Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#003824",
+            "primary-container": "#00f2fe",
+            "primary": "#e0fdff",
+            "primary-fixed-dim": "#00dce6",
+            "on-tertiary-fixed-variant": "#005236",
+            "secondary": "#d5baff",
+            "on-primary-container": "#006a70",
+            "error-container": "#93000a",
+            "surface-container-low": "#181b25",
+            "on-error": "#690005",
+            "on-secondary": "#42008a",
+            "surface": "#0f131c",
+            "inverse-primary": "#00696f",
+            "secondary-fixed-dim": "#d5baff",
+            "primary-fixed": "#6ff6ff",
+            "on-tertiary-fixed": "#002113",
+            "inverse-on-surface": "#2c303a",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-primary-fixed-variant": "#004f53",
+            "tertiary": "#e1ffec",
+            "surface-container-highest": "#31353f",
+            "on-primary": "#00373a",
+            "on-tertiary-container": "#006e4b",
+            "on-background": "#dfe2ef",
+            "outline-variant": "#3a494b",
+            "on-surface": "#dfe2ef",
+            "on-secondary-container": "#e7d5ff",
+            "surface-container-high": "#262a34",
+            "tertiary-container": "#67f4b7",
+            "on-secondary-fixed": "#270057",
+            "surface-container": "#1c1f29",
+            "error": "#ffb4ab",
+            "inverse-surface": "#dfe2ef",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#5e00c1",
+            "on-surface-variant": "#b9cacb",
+            "background": "#0f131c",
+            "surface-tint": "#00dce6",
+            "outline": "#849495",
+            "surface-variant": "#31353f",
+            "surface-bright": "#353943",
+            "on-primary-fixed": "#002022",
+            "surface-dim": "#0f131c",
+            "secondary-fixed": "#ecdcff",
+            "surface-container-lowest": "#0a0e17",
+            "secondary-container": "#7f04ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "margin-desktop": "2.5rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin-tablet": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-xl-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "metric-numeral-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "display-hero": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-mono-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "display-hero-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-interactive": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "metric-numeral-md": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "metric-numeral-lg": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-mono-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-interactive": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "metric-numeral-md": ["22px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .kinetic-glow-cyan {
+      box-shadow: 0 0 24px -2px rgba(0, 242, 254, 0.35);
+    }
+    .kinetic-border-glow {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 12px 32px -4px rgba(0, 8, 20, 0.6), 0 0 1px 0 rgba(0, 242, 254, 0.25);
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- TopNavBar (Shared Component Execution) -->
+<header class="sticky top-0 z-50 w-full rounded-none bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-md border-b border-outline-variant/20 dark:border-outline-variant/20 shadow-lg shadow-surface-container-lowest/60">
+<div class="max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between h-16">
+<!-- Brand Logo -->
+<a href="#" onclick="window.location.hash='#overview'; return false;" class="flex items-center gap-3 cursor-pointer group">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center shadow-lg shadow-primary-container/20 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-surface-container-lowest font-bold text-lg" data-icon="radar">radar</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-primary dark:text-primary group-hover:text-primary-fixed transition-colors">ResumeRadar</span>
+</a>
+<!-- Navigation Links (Diagnostic Dashboard Active) -->
+<nav class="hidden md:flex items-center space-x-1"><a class="px-3 py-2 text-label-interactive font-label-interactive text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 cursor-pointer" href="#" onclick="showToast('Navigating to Overview...'); return false;">Overview</a>
+<a class="px-3 py-2 text-label-interactive font-label-interactive text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-150 cursor-pointer" href="#" onclick="showToast('Navigating to Analyze &amp; Match workspace...'); return false;">Analyze &amp; Match</a>
+<a class="px-3 py-2 text-label-interactive font-label-interactive text-primary-fixed dark:text-primary-fixed border-b-2 border-primary-container font-semibold transition-all duration-150 cursor-pointer" href="#" onclick="showToast('You are already viewing Diagnostic Dashboard'); return false;">Diagnostic Dashboard</a></nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-3"><button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme" title="Switch Theme (Dark / Light)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-high/40 hover:bg-surface-container-high border border-outline-variant/30 text-on-surface hover:text-primary transition-all cursor-pointer active:scale-[0.98]">
+  <span id="theme-toggle-icon" class="material-symbols-outlined text-lg text-primary-container" data-icon="light_mode">light_mode</span>
+  <span id="theme-toggle-text" class="text-label-mono-sm font-label-mono-sm font-semibold">Light</span>
+</button>
+<!-- Status Indicator Badge -->
+<div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-highest/60 border border-outline-variant/30 text-label-mono-sm font-label-mono-sm text-tertiary-fixed">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="">ATS Engine: Online</span>
+</div>
+<!-- Terminal & Notification Icons -->
+<button aria-label="Terminal" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high/40 transition-all duration-150">
+<span class="material-symbols-outlined text-xl" data-icon="terminal">terminal</span>
+</button>
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high/40 transition-all duration-150 relative">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary-container rounded-full ring-2 ring-surface-container-low"></span>
+</button>
+<!-- User Profile Avatar -->
+
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-gutter md:px-gutter-desktop py-space-md md:py-space-lg space-y-6">
+<!-- Top Target Banner -->
+<div class="p-4 md:p-5 rounded-xl bg-surface-container-low/90 border border-outline-variant/30 backdrop-blur-xl kinetic-border-glow flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-fixed text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            ACTIVE AUDIT
+          </span>
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container bg-tertiary-container/10 px-2 py-0.5 rounded border border-tertiary-container/20">
+            94% Parser Confidence
+          </span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">
+            Scanned against Greenhouse &amp; Lever models
+          </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-headline-sm font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="target">target</span>
+            Target: Senior Full Stack Engineer at Google
+          </span>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto"><button id="reanalyze-btn" onclick="triggerReanalyze()" class="px-3.5 py-2 rounded-lg bg-surface-container-high/60 hover:bg-surface-container-high border border-outline-variant/30 hover:border-outline-variant/60 text-on-surface text-label-interactive font-label-interactive flex items-center gap-2 transition-all active:scale-[0.98] cursor-pointer">
+<span class="material-symbols-outlined text-base" data-icon="refresh" id="reanalyze-icon">refresh</span>
+          <span id="reanalyze-text" class="">Re-analyze</span>
+        </button>
+<button id="export-pdf-btn" onclick="triggerExportPDF()" class="px-3.5 py-2 rounded-lg bg-surface-container-high/60 hover:bg-surface-container-high border border-outline-variant/30 hover:border-outline-variant/60 text-on-surface text-label-interactive font-label-interactive flex items-center gap-2 transition-all active:scale-[0.98] cursor-pointer">
+<span class="material-symbols-outlined text-base" data-icon="download">download</span>
+          Export PDF Report
+        </button>
+<button id="open-builder-btn" onclick="triggerOpenBuilder()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container hover:brightness-110 text-surface-container-lowest font-headline-sm text-sm font-bold flex items-center gap-2 shadow-lg shadow-primary-container/25 transition-all active:scale-[0.98] cursor-pointer">
+<span class="material-symbols-outlined text-base font-bold" data-icon="auto_awesome">auto_awesome</span>
+          Open in AI Builder
+        </button></div>
+</div>
+<!-- KPI Metric Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Hero Gauge Card -->
+<div class="p-5 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex items-center gap-4 relative overflow-hidden group hover:border-primary-container/40 transition-all">
+<div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
+<!-- Background Dial -->
+<circle class="text-surface-container-highest/60" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="7"></circle>
+<!-- Animated Score Ring (78%) -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="42" stroke="url(#cyan-violet-gradient)" stroke-dasharray="263.89" stroke-dashoffset="58.05" stroke-linecap="round" stroke-width="7.5"></circle>
+<defs>
+<linearGradient id="cyan-violet-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#00f2fe"></stop>
+<stop offset="100%" stop-color="#7f04ff"></stop>
+</linearGradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-metric-numeral-lg font-metric-numeral-lg text-primary leading-none">78</span>
+<span class="text-label-mono-sm font-label-mono-sm text-on-surface-variant text-[10px]">/ 100</span>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-headline-sm font-headline-sm text-primary">Solid Match</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Overall Resume Score</p>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+            +14 pts achievable
+          </div>
+</div>
+</div>
+<!-- Metric Card 1: Skill Match -->
+<div class="p-5 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between hover:border-primary-container/40 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Skill Match</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="psychology">psychology</span>
+</div>
+<div class="my-2 flex items-baseline justify-between">
+<span class="text-metric-numeral-lg font-metric-numeral-lg text-primary">74%</span>
+<span class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">14 / 19 matched</span>
+</div>
+<div class="w-full bg-surface-container-highest/60 h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary-container to-tertiary-container h-full rounded-full" style="width: 74%"></div>
+</div>
+<div class="mt-2 text-label-mono-sm font-label-mono-sm text-on-surface-variant flex items-center justify-between">
+<span class="">High core tech overlap</span>
+<span class="text-tertiary-container">Target &gt; 85%</span>
+</div>
+</div>
+<!-- Metric Card 2: ATS Format Score -->
+<div class="p-5 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between hover:border-primary-container/40 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">ATS Format Score</span>
+<span class="material-symbols-outlined text-tertiary-container" data-icon="fact_check">fact_check</span>
+</div>
+<div class="my-2 flex items-baseline justify-between">
+<span class="text-metric-numeral-lg font-metric-numeral-lg text-tertiary-container">92<span class="text-body-sm text-on-surface-variant">/100</span></span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm">Pass</span>
+</div>
+<div class="w-full bg-surface-container-highest/60 h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 92%"></div>
+</div>
+<div class="mt-2 text-body-sm font-body-sm text-on-surface-variant truncate">
+          Single-column layout • Safe fonts
+        </div>
+</div>
+<!-- Metric Card 3: Missing Critical Skills -->
+<div class="p-5 rounded-xl bg-surface-container-low/70 border border-error/30 backdrop-blur-md flex flex-col justify-between bg-error-container/5 hover:border-error/60 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-error">Missing Critical Skills</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="my-2 flex items-baseline justify-between">
+<span class="text-metric-numeral-lg font-metric-numeral-lg text-error">5 Gaps</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container/40 text-error text-label-mono-sm font-label-mono-sm">High Impact</span>
+</div>
+<div class="w-full bg-surface-container-highest/60 h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 65%"></div>
+</div>
+<div class="mt-2 text-body-sm font-body-sm text-on-error-container">
+          -12% ATS weighting on initial parse
+        </div>
+</div>
+</div>
+<!-- 4-Card Analytics Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Card 1: Matched vs Missing Skills -->
+<div class="p-6 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between"><div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="tune">tune</span>
+<h3 class="text-headline-sm font-headline-sm text-primary">Matched vs Missing Skills</h3>
+</div>
+<span id="tokens-count" class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">Parsed 28 Tokens</span>
+</div>
+<!-- Matched Section -->
+<div class="space-y-2 mb-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span id="matched-heading" class="text-label-mono-sm font-label-mono-sm text-tertiary uppercase tracking-wider">Matched Keywords (7 verified)</span>
+</div>
+<div id="matched-tags-container" class="flex flex-wrap gap-2 pt-1">
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                React
+              </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                Python
+              </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                FastAPI
+              </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                SQL
+              </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                Docker
+              </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                TypeScript
+              </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                GraphQL
+              </span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-outline-variant/20 mb-6"></div>
+<!-- Missing Section -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span id="missing-heading" class="text-label-mono-sm font-label-mono-sm text-error uppercase tracking-wider">Missing Skills (Target Requirement)</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant text-[11px]">Click + to add bullet draft</span>
+</div>
+<div id="missing-tags-container" class="flex flex-wrap gap-2.5 pt-1">
+<button onclick="addMissingSkill(this, 'Kubernetes')" class="px-3 py-1 rounded-full bg-error-container/20 text-error border border-error/40 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5 hover:bg-error-container/40 transition-colors group cursor-pointer active:scale-[0.98]">
+                Kubernetes
+                <span class="material-symbols-outlined text-xs group-hover:scale-125 transition-transform" data-icon="add">add</span>
+</button>
+<button onclick="addMissingSkill(this, 'Redis')" class="px-3 py-1 rounded-full bg-error-container/20 text-error border border-error/40 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5 hover:bg-error-container/40 transition-colors group cursor-pointer active:scale-[0.98]">
+                Redis
+                <span class="material-symbols-outlined text-xs group-hover:scale-125 transition-transform" data-icon="add">add</span>
+</button>
+<button onclick="addMissingSkill(this, 'Kafka')" class="px-3 py-1 rounded-full bg-error-container/20 text-error border border-error/40 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5 hover:bg-error-container/40 transition-colors group cursor-pointer active:scale-[0.98]">
+                Kafka
+                <span class="material-symbols-outlined text-xs group-hover:scale-125 transition-transform" data-icon="add">add</span>
+</button>
+<button onclick="addMissingSkill(this, 'CI/CD')" class="px-3 py-1 rounded-full bg-outline-variant/30 text-on-surface-variant border border-outline-variant/40 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5 hover:bg-outline-variant/50 transition-colors group cursor-pointer active:scale-[0.98]">
+                CI/CD
+                <span class="material-symbols-outlined text-xs group-hover:scale-125 transition-transform" data-icon="add">add</span>
+</button>
+<button onclick="addMissingSkill(this, 'AWS CDK')" class="px-3 py-1 rounded-full bg-outline-variant/30 text-on-surface-variant border border-outline-variant/40 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5 hover:bg-outline-variant/50 transition-colors group cursor-pointer active:scale-[0.98]">
+                AWS CDK
+                <span class="material-symbols-outlined text-xs group-hover:scale-125 transition-transform" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/15 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span class="">Targeting Google Staff L6 Core Benchmarks</span>
+<button onclick="triggerAutoGenerateDrafts()" class="text-primary-container hover:underline text-label-mono-sm font-label-mono-sm flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0">
+            Auto-generate Experience Drafts
+            <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div></div>
+<!-- Card 2: Multi-Dimensional Skill Radar -->
+<div class="p-6 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="radar">radar</span>
+<h3 class="text-headline-sm font-headline-sm text-primary">Multi-Dimensional Skill Radar</h3>
+</div>
+<div class="flex items-center gap-3 text-label-mono-sm font-label-mono-sm">
+<span class="flex items-center gap-1.5 text-primary-container">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span> Candidate
+              </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-outline-variant"></span> Google L6
+              </span>
+</div>
+</div>
+<!-- Radar SVG Canvas -->
+<div class="relative w-full h-64 flex items-center justify-center my-2">
+<svg class="w-full h-full max-w-sm" viewBox="0 0 300 300">
+<!-- Radial Grid Polygons -->
+<polygon fill="none" points="150,30 264,113 220,247 80,247 36,113" stroke="rgba(255,255,255,0.06)" stroke-width="1"></polygon>
+<polygon fill="none" points="150,60 236,122 203,222 97,222 64,122" stroke="rgba(255,255,255,0.08)" stroke-width="1"></polygon>
+<polygon fill="none" points="150,90 207,131 185,198 115,198 93,131" stroke="rgba(255,255,255,0.1)" stroke-width="1"></polygon>
+<polygon fill="none" points="150,120 178,141 167,174 133,174 122,141" stroke="rgba(255,255,255,0.12)" stroke-width="1"></polygon>
+<!-- Axis Lines -->
+<line stroke="rgba(255,255,255,0.1)" stroke-width="1" x1="150" x2="150" y1="150" y2="30"></line>
+<line stroke="rgba(255,255,255,0.1)" stroke-width="1" x1="150" x2="264" y1="150" y2="113"></line>
+<line stroke="rgba(255,255,255,0.1)" stroke-width="1" x1="150" x2="220" y1="150" y2="247"></line>
+<line stroke="rgba(255,255,255,0.1)" stroke-width="1" x1="150" x2="80" y1="150" y2="247"></line>
+<line stroke="rgba(255,255,255,0.1)" stroke-width="1" x1="150" x2="36" y1="150" y2="113"></line>
+<!-- Benchmark Polygon (Google Staff L6) -->
+<polygon fill="rgba(132, 148, 149, 0.08)" points="150,42 250,120 210,230 90,230 48,120" stroke="#849495" stroke-dasharray="3 3" stroke-width="1.5"></polygon>
+<!-- Candidate Polygon (Backend: 85%, Frontend: 90%, Cloud/DevOps: 52%, Architecture: 80%, Problem Solving: 88%) -->
+<!-- Centers: (150, 150), Scaled against outer radius 120 -->
+<!-- Backend (Top): r=102 -> (150, 48) -->
+<!-- Frontend (Top-Right): r=108 -> ~ (253, 116) -->
+<!-- Cloud/DevOps (Bottom-Right): r=62.4 -> ~ (186, 200) -->
+<!-- Architecture (Bottom-Left): r=96 -> ~ (94, 227) -->
+<!-- Problem Solving (Top-Left): r=105.6 -> ~ (50, 117) -->
+<polygon fill="rgba(0, 242, 254, 0.18)" points="150,48 253,116 186,200 94,227 50,117" stroke="#00f2fe" stroke-width="2"></polygon>
+<!-- Nodes & Points -->
+<circle cx="150" cy="48" fill="#00f2fe" r="4" stroke="#0f131c" stroke-width="1.5"></circle>
+<circle cx="253" cy="116" fill="#00f2fe" r="4" stroke="#0f131c" stroke-width="1.5"></circle>
+<circle cx="186" cy="200" fill="#ef4444" r="4" stroke="#0f131c" stroke-width="1.5"></circle>
+<circle cx="94" cy="227" fill="#00f2fe" r="4" stroke="#0f131c" stroke-width="1.5"></circle>
+<circle cx="50" cy="117" fill="#00f2fe" r="4" stroke="#0f131c" stroke-width="1.5"></circle>
+<!-- Labels -->
+<text fill="#dfe2ef" font-family="Space Grotesk" font-size="10" font-weight="600" text-anchor="middle" x="150" y="20">Backend (85%)</text>
+<text fill="#dfe2ef" font-family="Space Grotesk" font-size="10" font-weight="600" text-anchor="start" x="272" y="115">Frontend (90%)</text>
+<text fill="#ef4444" font-family="Space Grotesk" font-size="10" font-weight="600" text-anchor="start" x="225" y="265">Cloud/DevOps (52%)</text>
+<text fill="#dfe2ef" font-family="Space Grotesk" font-size="10" font-weight="600" text-anchor="end" x="75" y="265">Architecture (80%)</text>
+<text fill="#dfe2ef" font-family="Space Grotesk" font-size="10" font-weight="600" text-anchor="end" x="25" y="115">Problem Solving (88%)</text>
+</svg>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-high/40 border border-outline-variant/20 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-base" data-icon="error">error</span>
+            Bottleneck: Cloud/DevOps proficiency is below L6 baseline
+          </span>
+<span class="text-label-mono-sm font-label-mono-sm text-error">-28% vs Peer Avg</span>
+</div>
+</div>
+<!-- Card 3: AI Bullet Quantifier - Before & After -->
+<div class="p-6 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between"><div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="transform">transform</span>
+<h3 class="text-headline-sm font-headline-sm text-primary">AI Bullet Quantifier</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary border border-secondary-container/30 text-label-mono-sm font-label-mono-sm">
+              ATS Lift: +18 pts
+            </span>
+</div>
+<!-- Diff Container -->
+<div class="space-y-3">
+<!-- Before Bullet -->
+<div class="p-3.5 rounded-lg bg-surface-container-high/40 border border-outline-variant/20 space-y-1">
+<div class="flex items-center justify-between">
+<span class="text-label-mono-sm font-label-mono-sm text-error uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="close">close</span>
+                  Original Bullet (Vague &amp; Passive)
+                </span>
+<span class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">Low Impact</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-through decoration-error/50">
+                “Worked on APIs for client and fixed backend performance bugs.”
+              </p>
+</div>
+<!-- Transformation Indicator -->
+<div class="flex justify-center -my-1">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="arrow_downward">arrow_downward</span>
+</div>
+</div>
+<!-- After Bullet -->
+<div id="bullet-preview-card" class="p-3.5 rounded-lg bg-tertiary-container/10 border border-tertiary-container/30 space-y-1 relative overflow-hidden transition-all duration-300">
+<div class="flex items-center justify-between">
+<span id="bullet-rewrite-label" class="text-label-mono-sm font-label-mono-sm text-tertiary-container uppercase flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span>
+                  Quantified Rewrite (High ATS Resonance)
+                </span>
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container font-semibold">+35% Latency Reduction</span>
+</div>
+<p class="text-body-sm font-body-sm text-tertiary font-medium">
+                “Architected 14 asynchronous microservices using <span class="text-primary-container font-semibold underline decoration-primary-container/40">FastAPI &amp; Redis</span>, reducing p99 latency by 35% across 120k daily active users.”
+              </p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-6 pt-4 border-t border-outline-variant/15 flex items-center justify-between">
+<span id="bullet-status-text" class="text-body-sm font-body-sm text-on-surface-variant">Replaces bullet in Experience section</span>
+<button id="accept-rewrite-btn" onclick="acceptBulletRewrite()" class="px-4 py-2 rounded-lg bg-tertiary-container text-surface-container-lowest font-headline-sm text-sm font-bold flex items-center gap-2 hover:brightness-110 shadow-md shadow-tertiary-container/20 transition-all active:scale-[0.98] cursor-pointer">
+<span class="material-symbols-outlined text-base font-bold" data-icon="check_circle">check_circle</span>
+            <span id="accept-rewrite-text" class="">Accept Rewrite &amp; Insert into Builder</span>
+          </button>
+</div></div>
+<!-- Card 4: ATS Compliance Checklist -->
+<div class="p-6 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="rule">rule</span>
+<h3 class="text-headline-sm font-headline-sm text-primary">ATS Compliance Checklist</h3>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container">6 of 8 Passed</span>
+</div>
+<!-- 8-Point List Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface">Contact &amp; LinkedIn URL</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span> PASS
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface">Single Column Flow</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span> PASS
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface">Standard Header Naming</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span> PASS
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface">Hard Keyword Frequency</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span> PASS
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface">Metric Action Verbs</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span> PASS
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-error/30 flex items-center justify-between bg-error-container/5">
+<span class="text-body-sm font-body-sm text-on-surface truncate pr-1">Missing Numbers in 3 Bullets</span>
+<span class="px-2 py-0.5 rounded bg-error-container/30 text-error text-label-mono-sm font-label-mono-sm flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-xs" data-icon="warning">warning</span> ATTN
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-error/30 flex items-center justify-between bg-error-container/5">
+<span class="text-body-sm font-body-sm text-on-surface truncate pr-1">Unrecognized Acronyms</span>
+<span class="px-2 py-0.5 rounded bg-error-container/30 text-error text-label-mono-sm font-label-mono-sm flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-xs" data-icon="warning">warning</span> ATTN
+              </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container/60 border border-outline-variant/20 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface">Format &amp; Encoding</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary-container text-label-mono-sm font-label-mono-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="check">check</span> PASS
+              </span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/15 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span class="">Parsing Engine: Lever Enterprise Core v4.1</span>
+<span class="text-tertiary-container text-label-mono-sm font-label-mono-sm">0 Formatting Errors</span>
+</div>
+</div>
+</div>
+<!-- Bottom Intelligence Modules -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2"><!-- Module 1: Course & Certifications Recommendations (7 cols) -->
+<div class="lg:col-span-7 p-6 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="school">school</span>
+<h3 class="text-headline-sm font-headline-sm text-primary">Targeted Skill Uplift Recommendations</h3>
+</div>
+<span id="gaps-badge" class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">Close the 5 Gaps</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          High-yield educational credentials to bridge missing qualifications detected in the Google benchmark model.
+        </p>
+<div class="space-y-3 pt-1">
+<!-- Recommendation 1: Kubernetes -->
+<div class="p-3.5 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-primary-container/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center flex-shrink-0 text-primary-container">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<h4 class="text-headline-sm font-headline-sm text-sm text-on-surface">Kubernetes for Production Microservices</h4>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px] font-label-mono-sm">Coursera</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Covers Pod Autoscaling, Helm charts &amp; Service Meshes</p>
+</div>
+</div>
+<div class="flex items-center gap-3 self-end sm:self-center">
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container">+8% ATS Lift</span>
+<button onclick="openCoursePath('Kubernetes for Production Microservices', 'Coursera', 'https://www.coursera.org')" class="px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-interactive font-label-interactive text-xs transition-colors flex items-center gap-1 cursor-pointer active:scale-[0.98]">
+                View Path
+                <span class="material-symbols-outlined text-xs" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Recommendation 2: Redis In-Memory Architectures -->
+<div class="p-3.5 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-primary-container/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<h4 class="text-headline-sm font-headline-sm text-sm text-on-surface">Distributed Caching &amp; Queuing with Redis</h4>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px] font-label-mono-sm">DeepLearning.AI</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Focuses on Pub/Sub pipelines &amp; Sub-millisecond latency caching</p>
+</div>
+</div>
+<div class="flex items-center gap-3 self-end sm:self-center">
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container">+6% ATS Lift</span>
+<button onclick="openCoursePath('Distributed Caching &amp; Queuing with Redis', 'DeepLearning.AI', 'https://www.deeplearning.ai')" class="px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-interactive font-label-interactive text-xs transition-colors flex items-center gap-1 cursor-pointer active:scale-[0.98]">
+                View Path
+                <span class="material-symbols-outlined text-xs" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 2: Market Salary Range Estimator (5 cols) -->
+<div class="lg:col-span-5 p-6 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-md flex flex-col justify-between space-y-4">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="payments">payments</span>
+<h3 class="text-headline-sm font-headline-sm text-primary">Market Salary Estimator</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container/15 text-primary-fixed text-label-mono-sm font-label-mono-sm">
+              Level L6
+            </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+            Based on current matched competencies against tier-1 tech comps.
+          </p>
+<!-- Salary Numbers -->
+<div class="mt-4 p-4 rounded-lg bg-surface-container/60 border border-outline-variant/20 space-y-2">
+<div class="text-headline-lg font-headline-lg text-primary tracking-tight">
+              $165k — $210k
+              <span class="text-headline-sm font-headline-sm text-on-surface-variant font-normal block sm:inline sm:ml-2">
+                / (₹18 LPA — ₹26 LPA)
+              </span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="text-body-sm font-body-sm text-tertiary-container font-medium">
+                +18% potential comp lift upon closing Kubernetes &amp; Kafka gap
+              </span>
+</div>
+</div>
+<!-- Progress Bar Lift -->
+<div class="mt-4 space-y-1.5">
+<div class="flex justify-between text-label-mono-sm font-label-mono-sm text-on-surface-variant">
+<span class="">Current Skill Bracket</span>
+<span class="text-primary-container">Post-Optimization ($210k+)</span>
+</div>
+<div class="w-full bg-surface-container-highest/60 h-2 rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 72%"></div>
+<div class="bg-tertiary-container h-full opacity-60 animate-pulse" style="width: 28%"></div>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button onclick="openSalaryModal()" class="w-full py-2.5 rounded-lg bg-surface-container-high/80 hover:bg-surface-container-high border border-outline-variant/30 text-on-surface hover:text-primary text-label-interactive font-label-interactive flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm" data-icon="query_stats">query_stats</span>
+            Unlock Granular Level Analysis
+          </button>
+</div>
+</div></div>
+</main>
+<!-- Footer (Shared Component Execution) -->
+<footer class="docked full-width bottom-0 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/15 dark:border-outline-variant/15 mt-12">
+<div class="w-full py-12 px-gutter-desktop max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<!-- Brand & Copyright -->
+<div class="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tight">ResumeRadar</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">
+          © 2025 ResumeRadar AI. Precision Engineering for Technical Careers.
+        </span>
+</div>
+<!-- Footer Navigation Links -->
+<nav class="flex flex-wrap items-center justify-center gap-6 text-label-mono-sm font-label-mono-sm">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">Documentation</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">ATS Engine Status</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">Changelog</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">Security &amp; Privacy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">Terms of Service</a>
+</nav>
+</div>
+</footer>
+
+
+
+
+<!-- Interactive Feedback Toast Container -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<!-- Granular Analysis Modal Dialog -->
+<div id="analysis-modal" class="fixed inset-0 z-50 hidden bg-surface-dim/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 shadow-2xl space-y-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2 text-primary font-headline-sm">
+        <span class="material-symbols-outlined text-primary-container">query_stats</span>
+        <h3 class="">Granular L6 Level Breakdown</h3>
+      </div>
+      <button onclick="closeSalaryModal()" class="text-on-surface-variant hover:text-primary p-1 rounded-lg cursor-pointer">
+        <span class="material-symbols-outlined text-sm">close</span>
+      </button>
+    </div>
+    <div class="space-y-3 text-body-sm text-on-surface-variant">
+      <div class="p-3 rounded-lg bg-surface-container-high/40 border border-outline-variant/20 flex justify-between">
+        <span class="">Base Salary Benchmark</span>
+        <span class="font-bold text-primary">$185,000 / yr</span>
+      </div>
+      <div class="p-3 rounded-lg bg-surface-container-high/40 border border-outline-variant/20 flex justify-between">
+        <span class="">Annual Equity (RSU)</span>
+        <span class="font-bold text-primary">$120,000 / yr</span>
+      </div>
+      <div class="p-3 rounded-lg bg-surface-container-high/40 border border-outline-variant/20 flex justify-between">
+        <span class="">Target Performance Bonus</span>
+        <span class="font-bold text-tertiary-container">15% (~$27.7k)</span>
+      </div>
+    </div>
+    <div class="pt-2">
+      <button onclick="closeSalaryModal()" class="w-full py-2.5 rounded-lg bg-primary-container text-surface-container-lowest font-headline-sm text-sm font-bold hover:brightness-110 cursor-pointer">
+        Close Analysis
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  const isSuccess = type === 'success';
+  toast.className = 'pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border backdrop-blur-xl shadow-xl transition-all duration-300 transform translate-y-4 opacity-0 ' + 
+    (isSuccess ? 'bg-tertiary-container/20 border-tertiary-container/40 text-tertiary-fixed' : 'bg-surface-container-high border-outline-variant/40 text-on-surface');
+  
+  const icon = isSuccess ? 'check_circle' : 'info';
+  toast.innerHTML = '<span class="material-symbols-outlined text-sm">' + icon + '</span><span class="text-body-sm font-medium">' + message + '</span>';
+  container.appendChild(toast);
+  
+  requestAnimationFrame(() => {
+    toast.classList.remove('translate-y-4', 'opacity-0');
+  });
+  setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-2');
+    setTimeout(() => toast.remove(), 300);
+  }, 3200);
+}
+
+let matchedCount = 7;
+let missingCount = 5;
+
+function addMissingSkill(btnElement, skillName) {
+  const matchedContainer = document.getElementById('matched-tags-container');
+  const matchedHeading = document.getElementById('matched-heading');
+  const gapsBadge = document.getElementById('gaps-badge');
+  
+  btnElement.style.transform = 'scale(0.8)';
+  btnElement.style.opacity = '0';
+  setTimeout(() => {
+    btnElement.remove();
+    matchedCount++;
+    missingCount = Math.max(0, missingCount - 1);
+    
+    if (matchedHeading) matchedHeading.textContent = 'Matched Keywords (' + matchedCount + ' verified)';
+    if (gapsBadge) gapsBadge.textContent = 'Close the ' + missingCount + ' Gaps';
+    
+    const newTag = document.createElement('span');
+    newTag.className = 'px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary-container border border-tertiary-container/30 text-label-mono-sm font-label-mono-sm flex items-center gap-1.5 animate-pulse';
+    newTag.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> ' + skillName;
+    matchedContainer.appendChild(newTag);
+    
+    showToast('Added "' + skillName + '" to matched skills list!', 'success');
+  }, 200);
+}
+
+function triggerReanalyze() {
+  const icon = document.getElementById('reanalyze-icon');
+  const text = document.getElementById('reanalyze-text');
+  if (icon) icon.classList.add('animate-spin');
+  if (text) text.textContent = 'Analyzing...';
+  showToast('Re-analyzing resume against Greenhouse & Lever ATS benchmarks...');
+  setTimeout(() => {
+    if (icon) icon.classList.remove('animate-spin');
+    if (text) text.textContent = 'Re-analyze';
+    showToast('Analysis up-to-date! Score refreshed: 78/100', 'success');
+  }, 1600);
+}
+
+function triggerExportPDF() {
+  showToast('Generating Diagnostic PDF Report...');
+  setTimeout(() => {
+    showToast('PDF Export Ready. Download initiated.', 'success');
+  }, 1200);
+}
+
+function triggerOpenBuilder() {
+  showToast('Transferring audit diagnostic parameters into AI Builder...', 'success');
+}
+
+function acceptBulletRewrite() {
+  const btn = document.getElementById('accept-rewrite-btn');
+  const text = document.getElementById('accept-rewrite-text');
+  const statusText = document.getElementById('bullet-status-text');
+  const card = document.getElementById('bullet-preview-card');
+  
+  if (btn) {
+    btn.classList.add('brightness-90');
+    if (text) text.textContent = 'Rewrite Inserted!';
+  }
+  if (statusText) {
+    statusText.textContent = '✓ Updated into active resume draft';
+    statusText.classList.add('text-tertiary-container');
+  }
+  if (card) {
+    card.classList.add('ring-2', 'ring-tertiary-container');
+  }
+  showToast('Bullet accepted and inserted into Resume Builder draft!', 'success');
+}
+
+function triggerAutoGenerateDrafts() {
+  showToast('Synthesizing 3 new quantified bullet drafts for target L6 role...', 'info');
+}
+
+function openCoursePath(name, provider, url) {
+  showToast('Opening ' + name + ' on ' + provider + '...');
+  window.open(url, '_blank');
+}
+
+function openSalaryModal() {
+  const modal = document.getElementById('analysis-modal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeSalaryModal() {
+  const modal = document.getElementById('analysis-modal');
+  if (modal) modal.classList.add('hidden');
+}
+</script>
+
+  <script src="main.js"></script>
+</body></html>

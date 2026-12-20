@@ -1,175 +1,81 @@
+# ResumeRadar
 
+Production-ready ATS resume analyzer, job description matcher, AI bullet/summary rewriter, and live DOCX resume builder.
 
-# 🚀 ResumeRadar – AI Resume Analyzer & Builder
+## Structure
 
-## 📌 Overview
+- `backend/` — Hardened **FastAPI** API (`v2.0.0`) with:
+  - Safe PDF/DOCX in-memory parsing (magic-byte checks, DOCX archive & zip-bomb validation, streaming upload size cap)
+  - `POST /analyze` (file upload) and `POST /analyze-text` (pasted text) backed by strict Pydantic schemas
+  - `POST /api/resume/extract` and `POST /api/resume/export-docx` (real single-column ATS Word export)
+  - `POST /enhance-summary` and `POST /rewrite-bullet` (prompt-injection-filtered OpenAI-compatible AI provider with shared HTTP client)
+  - Real auth (`GET /api/auth/config`, `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`) using Supabase Auth when configured or local SQLite + salted `scrypt` + signed HS256 JWT
+  - Security headers, `X-Request-ID` tracing, structured logging (JSON in production), and per-IP sliding-window rate limiting
+  - Split `requirements.txt` (prod) / `requirements-dev.txt` (tests/lint), hardened non-root `Dockerfile` with `HEALTHCHECK`, and `.dockerignore`
+- `web/` — Redesigned **Next.js 16 + Tailwind CSS v4 + BoardUI** frontend with automatic Light/Dark mode, responsive floating sidebar shell, and full backend integration:
+  - `/` — Overview command center & recent scans
+  - `/analyze` — PDF/DOCX upload or text paste, role presets, toggleable diagnostics, explainable report tabs
+  - `/builder` — Live ATS Resume Builder with AI Enhance / Bullet Rewrite, print-to-PDF, and server-side DOCX export
+  - `/history` — Searchable local scan history
+  - `/auth` — Real Sign In / Sign Up with JWT verification
+  - `/settings` — Live API health check, appearance toggle, and local data management
+- `frontend/` — Previous static HTML/CSS/JS frontend retained as a backup.
 
-**ResumeRadar** is an AI-powered web application that helps users **analyze, improve, and build resumes** based on job descriptions.
+## Quick start (local)
 
-It provides **ATS score, skill gap analysis, and AI suggestions** to make resumes more effective and job-ready. 
-
----
-
-## ✨ Features
-
-### 🔍 Resume Analysis
-
-* Upload resume + paste job description
-* Get:
-
-  * Resume score
-  * ATS score
-  * Skill match percentage
-  * Missing skills
-* AI-powered recommendations in seconds 
-
----
-
-### 🧠 AI Suggestions
-
-* Improve resume bullets automatically
-* Generate better professional summaries
-* Get interview questions & career suggestions 
-
----
-
-### 📊 Dashboard Insights
-
-* Skill match vs missing skills
-* Career path suggestions
-* Salary range estimation
-* ATS checklist validation 
-
----
-
-### 🛠️ Resume Builder
-
-* Step-by-step resume creation:
-
-  * Personal details
-  * Summary
-  * Experience
-  * Projects
-  * Skills
-* AI-enhanced content generation
-* Download resume as PDF 
-
----
-
-### ⚡ Smart Features
-
-* AI summary enhancer
-* Bullet point rewriter
-* Skill recommendations
-* Real-time resume preview
-
----
-
-## 🏗️ Tech Stack
-
-### Frontend
-
-* HTML, CSS, JavaScript
-* Responsive UI design
-
-### Backend (Expected)
-
-* Node.js / Python (API endpoints like `/analyze`, `/enhance-summary`)
-* AI API integration (for NLP & text generation)
-
----
-
-## 🔄 How It Works
-
-1. User uploads resume
-2. Adds job description
-3. System analyzes:
-
-   * Extracts skills
-   * Compares with job role
-4. Generates:
-
-   * Scores
-   * Suggestions
-   * Missing skills
-5. User improves resume using AI tools
-
----
-
-## 📂 Project Structure (Simplified)
-
-```
-ResumeRadar/
-│── index.html
-│── styles.css
-│── script.js
-│── backend/
-│    ├── analyze API
-│    ├── enhance-summary API
-│    └── rewrite API
-```
-
----
-
-## ▶️ Setup Instructions
-
-### 1. Clone the repo
+From `ResumeRadar-final/`:
 
 ```bash
-git clone https://github.com/your-username/resumeradar.git
-cd resumeradar
+python run.py
 ```
 
-### 2. Run frontend
+This starts:
+- Backend API: `http://localhost:8000` (Swagger docs at `/docs` in development)
+- Frontend (Next.js + BoardUI): `http://localhost:3000`
 
-Just open:
-
-```bash
-index.html
-```
-
-### 3. Run backend (if available)
+### Or run manually
 
 ```bash
+# Backend
 cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env
+uvicorn app.main:app --reload --port 8000
+
+# Frontend
+cd web
+cp .env.example .env.local
 npm install
-npm start
+npm run dev
 ```
 
----
+## Production Deployment (Docker Compose)
 
-## 🎯 Use Case
+1. Copy `backend/.env.example` to `backend/.env` and set production values:
+   - `AUTH_SECRET_KEY` (strong random secret for JWT signing, or configure `SUPABASE_URL` + `SUPABASE_ANON_KEY`)
+   - `CORS_ORIGINS` (your deployed frontend origin)
+   - Optional: `AI_PROVIDER=openai_compatible`, `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`
+2. Build and start both services:
 
-* Students & freshers
-* Job seekers
-* Developers improving resumes
-* Career guidance platforms
+```bash
+docker compose up --build -d
+```
 
----
+- Web app: `http://localhost:3000`
+- Backend API: `http://localhost:8000/health`
 
-## 📈 Future Improvements
+## Verification
 
-* Real AI model integration (GPT / Claude)
-* Resume ranking system
-* Multi-language support
-* LinkedIn profile import
-* Job recommendation engine
+```bash
+# Backend tests & lint
+cd backend
+pytest -v
+ruff check app
 
----
-
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, open an issue first.
-
----
-
-## 📄 License
-
-This project is open-source and free to use.
-
----
-
-## 💡 Key Idea
-
-> “Not just building a resume — building a job-ready profile.”
-
+# Frontend type-check & production build
+cd web
+npx tsc --noEmit
+npm run build
+```

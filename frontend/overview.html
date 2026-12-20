@@ -1,0 +1,669 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ResumeRadar — Deterministic ATS Intelligence &amp; Resume Engineering</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Space Grotesk & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#003824",
+            "primary-container": "#00f2fe",
+            "primary": "#e0fdff",
+            "primary-fixed-dim": "#00dce6",
+            "on-tertiary-fixed-variant": "#005236",
+            "secondary": "#d5baff",
+            "on-primary-container": "#006a70",
+            "error-container": "#93000a",
+            "surface-container-low": "#181b25",
+            "on-error": "#690005",
+            "on-secondary": "#42008a",
+            "surface": "#0f131c",
+            "inverse-primary": "#00696f",
+            "secondary-fixed-dim": "#d5baff",
+            "primary-fixed": "#6ff6ff",
+            "on-tertiary-fixed": "#002113",
+            "inverse-on-surface": "#2c303a",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-primary-fixed-variant": "#004f53",
+            "tertiary": "#e1ffec",
+            "surface-container-highest": "#31353f",
+            "on-primary": "#00373a",
+            "on-tertiary-container": "#006e4b",
+            "on-background": "#dfe2ef",
+            "outline-variant": "#3a494b",
+            "on-surface": "#dfe2ef",
+            "on-secondary-container": "#e7d5ff",
+            "surface-container-high": "#262a34",
+            "tertiary-container": "#67f4b7",
+            "on-secondary-fixed": "#270057",
+            "surface-container": "#1c1f29",
+            "error": "#ffb4ab",
+            "inverse-surface": "#dfe2ef",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#5e00c1",
+            "on-surface-variant": "#b9cacb",
+            "background": "#0f131c",
+            "surface-tint": "#00dce6",
+            "outline": "#849495",
+            "surface-variant": "#31353f",
+            "surface-bright": "#353943",
+            "on-primary-fixed": "#002022",
+            "surface-dim": "#0f131c",
+            "secondary-fixed": "#ecdcff",
+            "surface-container-lowest": "#0a0e17",
+            "secondary-container": "#7f04ff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "margin-desktop": "2.5rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin-tablet": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          fontFamily: {
+            "headline-xl-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "metric-numeral-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "display-hero": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-mono-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "display-hero-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-interactive": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "metric-numeral-md": ["Space Grotesk"]
+          },
+          fontSize: {
+            "headline-xl-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }],
+            "metric-numeral-lg": ["32px", { lineHeight: "36px", letterSpacing: "-0.03em", fontWeight: "700" }],
+            "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.03em", fontWeight: "700" }],
+            "headline-sm": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "label-mono-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.06em", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0em", fontWeight: "400" }],
+            "display-hero-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "400" }],
+            "label-interactive": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "500" }],
+            "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.025em", fontWeight: "700" }],
+            "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "metric-numeral-md": ["22px", { lineHeight: "26px", letterSpacing: "-0.02em", fontWeight: "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .kinetic-gradient-button {
+      background: linear-gradient(135deg, #00f2fe 0%, #7f00ff 100%);
+      box-shadow: 0 0 24px rgba(0, 242, 254, 0.35);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kinetic-gradient-button:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 0 32px rgba(0, 242, 254, 0.55);
+      transform: translateY(-1px);
+    }
+    .radar-pulse-ring {
+      animation: radarPing 3.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    }
+    @keyframes radarPing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.2; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .glass-card-hover {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(0, 242, 254, 0.35);
+      box-shadow: 0 16px 40px -8px rgba(0, 8, 20, 0.75), 0 0 20px -2px rgba(0, 242, 254, 0.2);
+      transform: translateY(-2px);
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen selection:bg-primary-container selection:text-surface-container-lowest overflow-x-hidden">
+<!-- Ambient Computational Background Lighting -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-primary-container/10 via-secondary-container/10 to-transparent blur-[140px] rounded-full"></div>
+<div class="absolute top-[45%] -left-32 w-[500px] h-[500px] bg-primary-container/5 blur-[130px] rounded-full"></div>
+<div class="absolute top-[65%] -right-32 w-[550px] h-[550px] bg-secondary-container/8 blur-[150px] rounded-full"></div>
+<!-- Engineering Coordinate Grid Lines Overlay -->
+<div class="absolute inset-0 opacity-[0.025]" style="background-image: linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 48px 48px;"></div>
+</div>
+<!-- SHARED COMPONENT: TopNavBar -->
+<nav class="sticky top-0 z-50 w-full rounded-none bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-md border-b border-outline-variant/20 dark:border-outline-variant/20 shadow-lg shadow-surface-container-lowest/60">
+<div class="max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between h-16">
+<!-- Brand Cluster -->
+<div class="flex items-center gap-space-md">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/30 flex items-center justify-center relative overflow-hidden group-hover:border-primary-container/70 transition-all">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" data-icon="radar">radar</span>
+<div class="absolute inset-0 bg-primary-container/10 animate-pulse pointer-events-none"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-primary dark:text-primary">ResumeRadar</span>
+<span class="bg-surface-container-high/80 text-primary-fixed border border-primary-container/30 text-label-mono-sm font-label-mono-sm px-2 py-0.5 rounded-full">AI v2.6</span>
+</div>
+</a>
+</div>
+<!-- Navigation Links (Active: Overview as per exact JSON) -->
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary-fixed dark:text-primary-fixed border-b-2 border-primary-container font-semibold text-label-interactive font-label-interactive py-5" href="#">
+          Overview
+        </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:text-primary dark:hover:text-primary hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/40 transition-all duration-150 text-label-interactive font-label-interactive py-2 px-2.5 rounded-lg flex items-center gap-1.5" href="#resume-dropzone">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed-dim" data-icon="bolt">bolt</span>
+          Analyze &amp; Match
+        </a>
+
+
+</div>
+<!-- Trailing Cluster -->
+<div class="flex items-center gap-3">
+<!-- ATS Engine Online Telemetry Badge -->
+<div class="hidden lg:flex items-center gap-2 bg-surface-container-lowest/80 border border-outline-variant/30 rounded-full px-3 py-1 text-label-mono-sm font-label-mono-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shadow-[0_0_8px_#67f4b7] animate-pulse"></span>
+<span class="text-on-surface-variant">ATS Engine: Online</span>
+</div>
+<!-- Trailing Icon Actions -->
+<button aria-label="Terminal Console" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high/40 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+</button>
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high/40 transition-all relative" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button><button id="theme-toggle-btn" aria-label="Toggle Light/Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high/40 transition-all flex items-center justify-center" type="button" onclick="(function(){
+  const html = document.documentElement;
+  const isDark = html.classList.contains('dark');
+  const icon = document.getElementById('theme-toggle-icon');
+  if (isDark) {
+    html.classList.remove('dark');
+    html.classList.add('light');
+    if (icon) icon.textContent = 'dark_mode';
+  } else {
+    html.classList.remove('light');
+    html.classList.add('dark');
+    if (icon) icon.textContent = 'light_mode';
+  }
+})()">
+  <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="light_mode">light_mode</span>
+</button>
+<!-- Login Action -->
+
+<!-- Primary CTA from JSON -->
+<button class="kinetic-gradient-button text-surface-container-lowest font-headline-sm text-headline-sm px-4 py-2 rounded-lg font-semibold flex items-center gap-1.5 transition-all duration-200 active:scale-[0.98]" onclick="document.getElementById('resume-dropzone')?.scrollIntoView({behavior: 'smooth'})">
+<span class="">Analyze Resume Free</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="relative z-10">
+<!-- HERO SECTION -->
+<section class="max-w-7xl mx-auto px-gutter-desktop pt-12 md:pt-20 pb-16 text-center">
+<!-- Top Status Pill -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-low/90 border border-primary-container/30 shadow-[0_0_20px_rgba(0,242,254,0.15)] mb-8 transition-transform hover:scale-[1.02]">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="bolt">bolt</span>
+<span class="text-on-surface text-label-interactive font-label-interactive tracking-wide font-medium">Real-Time ATS Simulation &amp; Skill Gap Analytics</span>
+<span class="flex h-1.5 w-1.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary-container"></span>
+</span>
+</div>
+<!-- Main Headline (Desktop and Mobile sensitive) -->
+<h1 class="hidden md:block text-display-hero font-display-hero text-on-surface max-w-5xl mx-auto tracking-tight mb-6">
+        Know Exactly What Your Resume Is Missing <br>
+<span class="bg-gradient-to-r from-primary-fixed via-primary-container to-secondary text-transparent bg-clip-text">Before the Recruiter Does.</span>
+</h1>
+<h1 class="md:hidden text-display-hero-mobile font-display-hero-mobile text-on-surface max-w-xl mx-auto tracking-tight mb-6">
+        Know Exactly What Your Resume Is Missing <br>
+<span class="bg-gradient-to-r from-primary-fixed to-secondary text-transparent bg-clip-text">Before the Recruiter Does.</span>
+</h1>
+<!-- Technical Subtitle -->
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-3xl mx-auto mb-10 leading-relaxed">
+        Upload your resume, paste any job description, and instantly receive your ATS compatibility score, missing tech keywords, and AI-quantified bullet rewrites calibrated for modern tier-1 engineering standards.
+      </p>
+<!-- Primary Action Cluster -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+<button class="w-full sm:w-auto kinetic-gradient-button text-surface-container-lowest font-headline-sm text-headline-sm px-7 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2.5" onclick="document.getElementById('resume-dropzone')?.scrollIntoView({behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[20px]" data-icon="bolt">bolt</span>
+<span class="">Analyze My Resume Free</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 hover:border-primary-container/40 text-on-surface hover:text-primary transition-all duration-200 flex items-center justify-center gap-2 backdrop-blur-md" onclick="goTo('builder')">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-headline-sm text-headline-sm font-semibold">Build with AI Copilot</span>
+<span class="text-label-mono-sm font-label-mono-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant ml-1">⌘K</span>
+</button>
+</div>
+<!-- Telemetry Strip -->
+<div class="inline-flex flex-wrap items-center justify-center gap-y-3 gap-x-8 px-6 py-2.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/15 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="text-on-surface font-medium font-headline-sm text-headline-sm">98.4%</span>
+<span class="">ATS Parsing Accuracy</span>
+</div>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="text-on-surface font-medium font-headline-sm text-headline-sm">10+</span>
+<span class="">AI Diagnostic Tools</span>
+</div>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]" data-icon="speed">speed</span>
+<span class="text-on-surface font-medium font-headline-sm text-headline-sm">&lt;8s</span>
+<span class="">Deterministic Turnaround</span>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE HERO TEASER CARD: Live ATS Telemetry Preview -->
+<section class="max-w-6xl mx-auto px-gutter-desktop mb-24">
+<div class="relative rounded-2xl p-[1px] bg-gradient-to-b from-primary-container/30 via-outline-variant/20 to-secondary-container/20 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_24px_rgba(0,242,254,0.1)]">
+<!-- Frosted Glass Enclosure -->
+<div class="rounded-[15px] bg-surface-container-low/90 backdrop-blur-2xl p-6 md:p-8 overflow-hidden">
+<!-- Mockup Top Control Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-outline-variant/15 mb-8">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-error/70"></span>
+<span class="w-3 h-3 rounded-full bg-[#f59e0b]/70"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-container/70"></span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/30 mx-1"></div>
+<span class="text-label-mono-sm font-label-mono-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="description">description</span>
+                Alex_Chen_Staff_Backend_Engineer_2025.pdf
+              </span>
+<span class="bg-surface-container-high text-primary-fixed text-label-mono-sm font-label-mono-sm px-2 py-0.5 rounded">
+                Target: Principal Distributed Systems Engineer
+              </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container bg-tertiary-container/10 border border-tertiary-container/25 px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                Greenhouse &amp; Lever Compliant
+              </span>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded">
+<span class="material-symbols-outlined text-[18px]" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Bento Telemetry Split inside Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Circular Compatibility Gauge & Breakdown (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container/60 border border-outline-variant/20 rounded-xl p-6 flex flex-col items-center justify-center text-center">
+<span class="text-label-mono-sm font-label-mono-sm text-on-surface-variant uppercase tracking-wider mb-4">ATS Compatibility Index</span>
+<!-- Circular SVG Radial Gauge -->
+<div class="relative w-44 h-44 flex items-center justify-center my-2">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+<!-- Background Track -->
+<circle class="stroke-surface-container-high" cx="60" cy="60" fill="transparent" r="50" stroke-width="9"></circle>
+<!-- Glowing Active Cyan Arc -->
+<circle class="drop-shadow-[0_0_8px_rgba(0,242,254,0.6)]" cx="60" cy="60" fill="transparent" r="50" stroke="url(#cyanVioletGrad)" stroke-dasharray="314.159" stroke-dashoffset="50.26" stroke-linecap="round" stroke-width="9"></circle>
+<defs>
+<linearGradient id="cyanVioletGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#00f2fe"></stop>
+<stop offset="100%" stop-color="#7f00ff"></stop>
+</linearGradient>
+</defs>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<div class="flex items-baseline">
+<span class="text-metric-numeral-lg font-metric-numeral-lg text-primary tracking-tight">84</span>
+<span class="text-headline-sm font-headline-sm text-on-surface-variant">/100</span>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container mt-0.5 font-bold">+16 pts potential</span>
+</div>
+</div>
+<!-- Quick Score breakdown metrics -->
+<div class="grid grid-cols-3 w-full gap-2 mt-6 pt-5 border-t border-outline-variant/15 text-center">
+<div>
+<div class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">Keywords</div>
+<div class="text-headline-sm font-headline-sm text-primary-fixed mt-0.5">88%</div>
+</div>
+<div>
+<div class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">Format Risk</div>
+<div class="text-headline-sm font-headline-sm text-tertiary-container mt-0.5">0%</div>
+</div>
+<div>
+<div class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">Impact XYZ</div>
+<div class="text-headline-sm font-headline-sm text-secondary mt-0.5">72%</div>
+</div>
+</div>
+<div class="mt-4 text-body-sm font-body-sm text-on-surface-variant">
+                Parsing Engine: <span class="text-on-surface font-medium">Deterministic Lexer v4.2</span>
+</div>
+</div>
+<!-- Right Column: Keywords Breakdown & Quantified Rewrite Comparison (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Keywords Section -->
+<div class="bg-surface-container/60 border border-outline-variant/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="search_check">search_check</span>
+                    Technical Keyword Extraction Matrix
+                  </span>
+<span class="text-label-mono-sm font-label-mono-sm text-on-surface-variant">24 of 28 Found</span>
+</div>
+<!-- Matched Technical Tags -->
+<div class="mb-3.5">
+<span class="text-label-mono-sm font-label-mono-sm text-tertiary-container block mb-2">MATCHED HIGH-FREQUENCY COMPETENCIES</span>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/25">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                      Python
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/25">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                      FastAPI
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/25">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                      Docker
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/25">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                      PostgreSQL
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/25">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                      gRPC
+                    </span>
+</div>
+</div>
+<!-- Missing Priority Tags -->
+<div>
+<span class="text-label-mono-sm font-label-mono-sm text-error block mb-2">MISSING CRITICAL ATS FILTERS (HIGH RISK)</span>
+<div class="flex flex-wrap gap-2">
+<button class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-error/10 text-error border border-error/30 hover:bg-error/20 transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+                      Kubernetes (K8s)
+                    </button>
+<button class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-error/10 text-error border border-error/30 hover:bg-error/20 transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+                      AWS Cloud
+                    </button>
+<button class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-mono-sm font-label-mono-sm bg-error/10 text-error border border-error/30 hover:bg-error/20 transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+                      Redis Clustering
+                    </button>
+</div>
+</div>
+</div>
+<!-- Interactive Bullet Rewrite Comparison -->
+<div class="bg-surface-container/60 border border-outline-variant/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">AI Bullet Quantifier &amp; Formula XYZ</span>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm text-primary-fixed bg-surface-container-high px-2 py-0.5 rounded">
+                    Score: +12% Lift
+                  </span>
+</div>
+<!-- Original Weak Bullet -->
+<div class="p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/15 mb-2.5">
+<div class="flex items-center justify-between text-label-mono-sm font-label-mono-sm text-error mb-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+                      ORIGINAL (PASSIVE / ZERO METRIC)
+                    </span>
+<span class="text-on-surface-variant line-through text-[11px]">Weak ATS Vector</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-through decoration-error/50">
+                    "Responsible for maintaining backend microservices and worked on optimizing database queries for the payment gateway."
+                  </p>
+</div>
+<!-- High-Impact Quantified Rewrite -->
+<div class="p-3 rounded-lg bg-tertiary-container/5 border border-tertiary-container/30">
+<div class="flex items-center justify-between text-label-mono-sm font-label-mono-sm text-tertiary-container mb-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+                      RECOMMENDED QUANTIFIED REWRITE (XYZ FORMULA)
+                    </span>
+<span class="bg-tertiary-container/15 text-tertiary-container px-1.5 py-0.2 rounded font-bold">100% Recruiter Ready</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface leading-relaxed">
+                    "Architected high-throughput <span class="text-primary-fixed font-medium">FastAPI &amp; Redis microservices</span>, slashing p99 query latency by <span class="text-tertiary-container font-semibold">42%</span> and seamlessly supporting <span class="text-tertiary-container font-semibold">3.8M daily transactions</span> across AWS infrastructure."
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Micro Diagnostic Banner -->
+<div class="mt-6 pt-4 border-t border-outline-variant/15 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="psychology">psychology</span>
+<span class="">Model Confidence: <strong>99.1%</strong></span>
+<span class="text-outline-variant">•</span>
+<span class="">Workday Algorithm Match: <strong class="text-tertiary-container">High Probability Pass</strong></span>
+</div>
+<a class="text-label-interactive font-label-interactive text-primary-fixed hover:text-primary flex items-center gap-1 transition-colors" href="#" onclick="event.preventDefault(); goTo('dashboard');">
+<span class="">View full 14-page diagnostic report</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- CORE CAPABILITY MODULES / FEATURE GRID -->
+<section class="max-w-7xl mx-auto px-gutter-desktop py-16 border-t border-outline-variant/15">
+<!-- Section Header -->
+<div class="max-w-3xl mb-14">
+<span class="text-label-mono-sm font-label-mono-sm text-primary-fixed tracking-wider uppercase block mb-2">PRECISION RE-ENGINEERING SUITE</span>
+<h2 class="text-headline-xl font-headline-xl text-on-surface mb-3">Deterministic Intelligence for Modern Engineering Careers</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+          Built for software architects, data engineers, and engineering managers who refuse to leave career progression to arbitrary keyword filters.
+        </p>
+</div>
+<!-- 4 Bento Frosted Glass Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Feature 1: Deep ATS Parser -->
+<div class="rounded-xl p-6 bg-surface-container-low/70 border border-outline-variant/20 backdrop-blur-xl glass-card-hover relative flex flex-col justify-between overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[24px]" data-icon="token">token</span>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20">
+                MULTI-ENGINE TOKENIZER
+              </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Deep ATS Parser (PDF / DOCX)</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 leading-relaxed">
+              Test parsing fidelity directly against Workday, Greenhouse, Taleo, and Lever parsing engines. Avoid font corruption, two-column dropping, and header truncation before applying.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between text-label-mono-sm font-label-mono-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span>
+              99.8% Text Extractor Accuracy
+            </span>
+<span class="text-primary hover:underline cursor-pointer flex items-center gap-1" onclick="showToast('Supported Engines: Workday, Greenhouse, Lever, Taleo', 'info')">
+              Inspect Engines <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Feature 2: Skill Gap Radar -->
+<div class="rounded-xl p-6 bg-surface-container-low/70 border border-outline-variant/20 backdrop-blur-xl glass-card-hover relative flex flex-col justify-between overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]" data-icon="hub">hub</span>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20">
+                5-AXIS RADAR VECTOR
+              </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Skill Gap Radar</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 leading-relaxed">
+              5-axis dimensional evaluation comparing your current stack against 2026 role benchmarks. Immediately highlights adjacent competencies needed to advance from Senior to Staff.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between text-label-mono-sm font-label-mono-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Live Benchmark Index
+            </span>
+<span class="text-secondary hover:underline cursor-pointer flex items-center gap-1" onclick="goTo('dashboard')">
+              View Radar Map <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Feature 3: AI Bullet Quantifier -->
+<div class="rounded-xl p-6 bg-surface-container-low/70 border border-outline-variant/20 backdrop-blur-xl glass-card-hover relative flex flex-col justify-between overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-tertiary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-[24px]" data-icon="functions">functions</span>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20">
+                XYZ IMPACT FORMULA
+              </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">AI Bullet Quantifier</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 leading-relaxed">
+              Instant algorithmic transformation converting passive duty listings into concrete, metric-driven impact achievements structured according to Google's XYZ accomplishment model.
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between text-label-mono-sm font-label-mono-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+              Metric Enrichment Active
+            </span>
+<span class="text-tertiary-container hover:underline cursor-pointer flex items-center gap-1" onclick="goTo('dashboard')">
+              Sample Rewrites <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Feature 4: Career & Salary Predictor -->
+<div class="rounded-xl p-6 bg-surface-container-low/70 border border-outline-variant/20 backdrop-blur-xl glass-card-hover relative flex flex-col justify-between overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-fixed-dim/10 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[24px]" data-icon="trending_up">trending_up</span>
+</div>
+<span class="text-label-mono-sm font-label-mono-sm px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20">
+                MARKET DELTA ANALYTICS
+              </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Career &amp; Salary Predictor</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 leading-relaxed">
+              Real-time market compensation modeling that calculates exact estimated salary upside when bridging specific technical skill deficiencies (e.g. adding Kubernetes / Distributed Systems).
+            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between text-label-mono-sm font-label-mono-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+              +$28k Avg. Upside Identified
+            </span>
+<span class="text-primary-fixed-dim hover:underline cursor-pointer flex items-center gap-1" onclick="goTo('dashboard')">
+              Explore Tiers <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- LIVE UPLOAD DROPZONE TEASER SECTION -->
+<section class="max-w-7xl mx-auto px-gutter-desktop pb-24" id="resume-dropzone">
+<div class="rounded-2xl border border-dashed border-outline-variant/40 bg-surface-container-low/40 p-8 md:p-12 text-center hover:border-primary-container/60 transition-colors group cursor-pointer" onclick="triggerFileUpload()">
+<div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-fixed group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="upload_file">upload_file</span>
+</div>
+<h3 class="text-headline-lg font-headline-lg text-on-surface mb-2">Drop your current resume here to begin</h3>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-lg mx-auto mb-6">
+          Supports PDF, DOCX, or TXT. Zero data retention or recruiter sharing without deterministic cryptographic consent.
+        </p>
+<div class="flex items-center justify-center gap-4">
+<button class="kinetic-gradient-button text-surface-container-lowest font-headline-sm text-headline-sm px-6 py-2.5 rounded-lg font-bold" onclick="event.stopPropagation(); triggerFileUpload()">
+            Select File from Device
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-surface-container-high/80 text-on-surface hover:text-primary border border-outline-variant/30 text-headline-sm font-headline-sm font-medium" onclick="event.stopPropagation(); goTo('analyze')">
+            Paste Plain Text
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- SHARED COMPONENT: Footer -->
+<footer class="docked full-width bottom-0 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/15 dark:border-outline-variant/15 flat no shadows">
+<div class="w-full py-12 px-gutter-desktop max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<!-- Brand & Copyright -->
+<div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" data-icon="radar">radar</span>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">ResumeRadar</span>
+</div>
+<span class="hidden sm:inline text-outline-variant/40">|</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-on-surface-variant">
+          © 2025 ResumeRadar AI. Precision Engineering for Technical Careers.
+        </p>
+</div>
+<!-- Links from JSON -->
+<div class="flex flex-wrap items-center justify-center gap-6 text-label-mono-sm font-label-mono-sm">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150 transition-opacity hover:opacity-100" href="#">
+          Documentation
+        </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150 transition-opacity hover:opacity-100 flex items-center gap-1.5" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+          ATS Engine Status
+        </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150 transition-opacity hover:opacity-100" href="#">
+          Changelog
+        </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150 transition-opacity hover:opacity-100" href="#">
+          Security &amp; Privacy
+        </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-150 transition-opacity hover:opacity-100" href="#">
+          Terms of Service
+        </a>
+</div>
+</div>
+</footer>
+
+
+
+
+
+
+  <script src="main.js"></script>
+</body></html>

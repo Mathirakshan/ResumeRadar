@@ -1,0 +1,14 @@
+[
+  {"key": "ds", "role": "Data Scientist", "skills": ["Python", "SQL", "Machine Learning", "Deep Learning", "TensorFlow", "NLP", "Pandas", "NumPy", "Scikit-learn", "AWS", "Docker", "Git"]},
+  {"key": "ml", "role": "Machine Learning Engineer", "skills": ["Python", "TensorFlow", "PyTorch", "Docker", "Kubernetes", "FastAPI", "Flask", "Git", "CI/CD"]},
+  {"key": "web", "role": "Full Stack Developer", "skills": ["React", "JavaScript", "HTML5", "CSS3", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "Git", "GitHub", "CI/CD"]},
+  {"key": "da", "role": "Data Analyst", "skills": ["SQL", "Python", "R", "Excel", "Power BI", "Tableau", "Pandas", "NumPy"]},
+  {"key": "be", "role": "Backend Developer", "skills": ["Python", "Node.js", "REST APIs", "GraphQL", "PostgreSQL", "Redis", "Docker", "AWS"]},
+  {"key": "fe", "role": "Frontend Developer", "skills": ["React", "Next.js", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Redux", "Git", "Figma"]},
+  {"key": "devops", "role": "DevOps Engineer", "skills": ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform", "Jenkins", "GitHub Actions", "Linux", "Bash"]},
+  {"key": "android", "role": "Android Developer", "skills": ["Kotlin", "Java", "Android SDK", "Jetpack Compose", "Firebase", "REST APIs", "Git"]},
+  {"key": "aiml", "role": "AI/ML Research Engineer", "skills": ["Python", "PyTorch", "TensorFlow", "Computer Vision", "NLP", "LLMs", "Hugging Face"]},
+  {"key": "cloud", "role": "Cloud Solutions Architect", "skills": ["AWS", "Azure", "GCP", "Terraform", "System Design"]},
+  {"key": "cyber", "role": "Cybersecurity Analyst", "skills": ["Cybersecurity", "Penetration Testing", "SIEM", "OWASP", "Linux"]},
+  {"key": "pm", "role": "Product Manager", "skills": ["Agile", "Scrum", "Jira", "Figma", "A/B Testing", "Product Management"]}
+]

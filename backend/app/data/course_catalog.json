@@ -1,0 +1,17 @@
+{
+  "TensorFlow": {"name": "TensorFlow Developer Certificate", "platform": "Coursera", "url": "https://www.coursera.org/professional-certificates/tensorflow-in-practice"},
+  "Deep Learning": {"name": "Deep Learning Specialization", "platform": "Coursera", "url": "https://www.coursera.org/specializations/deep-learning"},
+  "NLP": {"name": "NLP Specialization", "platform": "Coursera", "url": "https://www.coursera.org/specializations/natural-language-processing"},
+  "LangChain": {"name": "LangChain for LLM App Development", "platform": "DeepLearning.AI", "url": "https://www.deeplearning.ai/short-courses/"},
+  "RAG": {"name": "Building RAG Applications", "platform": "DeepLearning.AI", "url": "https://www.deeplearning.ai/short-courses/"},
+  "Docker": {"name": "Docker & Kubernetes: The Practical Guide", "platform": "Udemy", "url": "https://www.udemy.com/course/docker-kubernetes-the-practical-guide/"},
+  "Kubernetes": {"name": "Kubernetes for Developers", "platform": "Coursera", "url": "https://www.coursera.org/learn/google-kubernetes-engine"},
+  "AWS": {"name": "AWS Certified Cloud Practitioner", "platform": "AWS Skill Builder", "url": "https://skillbuilder.aws/"},
+  "System Design": {"name": "Grokking the System Design Interview", "platform": "DesignGurus", "url": "https://www.designgurus.io/course/grokking-the-system-design-interview"},
+  "GraphQL": {"name": "Exploring GraphQL", "platform": "edX", "url": "https://www.edx.org/learn/graphql"},
+  "Next.js": {"name": "Next.js Fundamentals", "platform": "Vercel", "url": "https://nextjs.org/learn"},
+  "TypeScript": {"name": "Understanding TypeScript", "platform": "Udemy", "url": "https://www.udemy.com/course/understanding-typescript/"},
+  "React": {"name": "React - The Complete Guide", "platform": "Udemy", "url": "https://www.udemy.com/course/react-the-complete-guide-incl-redux/"},
+  "Terraform": {"name": "HashiCorp Certified: Terraform Associate", "platform": "HashiCorp", "url": "https://www.hashicorp.com/certification/terraform-associate"},
+  "Machine Learning": {"name": "Machine Learning Specialization", "platform": "Coursera", "url": "https://www.coursera.org/specializations/machine-learning-introduction"}
+}
